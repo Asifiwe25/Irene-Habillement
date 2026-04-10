@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Irene Habillement</title>
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="stylesheet" href="../css/design-system.css">
+<style>
+.page-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:26px;}
+.page-title-block h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--t0);}
+.page-title-block p{font-size:12.5px;color:var(--t4);margin-top:3px;}
+.banner-dash{background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid var(--b0);border-radius:var(--r-xl);padding:22px 28px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
+.banner-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--t0);}
+.banner-sub{font-size:13px;color:var(--t3);margin-top:3px;}
+.table-wrap{border-radius:var(--r-lg);border:1px solid var(--b1);overflow:hidden;background:var(--bg-card);}
+.config-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.log-line{padding:9px 14px;border-radius:var(--r-sm);font-size:12px;color:var(--t3);font-family:'DM Mono',monospace;background:var(--bg1);border-left:3px solid;margin-bottom:7px;}
+.prod-ico-sm{width:42px;height:42px;border-radius:var(--r-sm);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.annonce-card{background:var(--bg-card);border:1px solid var(--b1);border-radius:var(--r-md);padding:16px;display:flex;align-items:center;gap:14px;transition:var(--tr);margin-bottom:10px;}
+.annonce-card:hover{box-shadow:var(--ombre-sm);}
+.annonce-ico{width:52px;height:52px;border-radius:var(--r-sm);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;}
+.sup-badge{position:absolute;top:8px;right:10px;width:7px;height:7px;border-radius:50%;background:var(--rouge);border:2px solid var(--bg-card);}
+input[type=range]{width:100%;accent-color:var(--or);cursor:pointer;}
+.cms-preview-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--r-full);background:var(--vert-pale);color:var(--vert-d);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;}
+.testi-admin-card{background:var(--bg-card);border:1px solid var(--b1);border-radius:var(--r-md);padding:16px;margin-bottom:10px;transition:var(--tr);}
+.testi-admin-card:hover{box-shadow:var(--ombre-sm);}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<div class="dash-layout">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-top">
+    <div class="sidebar-logo">
+      <img src="../assets/logo.svg" class="logo-svg" alt="Logo">
+      <span>Irene</span>
+    </div>
+  </div>
+  <div class="sidebar-profile" style="padding:14px 20px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="avatar avatar-md" id="sb-avatar">GB</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:14px;font-weight:800;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="sb-name">Chargement…</div>
+        <div style="font-size:11.5px;color:var(--t4);" id="sb-role">Admin</div>
+      </div>
+      <div class="status-dot online"></div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Principal</div>
+    <button class="nav-btn active" id="nav-overview" onclick="goPage('overview',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Vue générale
+    </button>
+    <button class="nav-btn" id="nav-orders" onclick="goPage('orders',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      Commandes<span class="nav-badge" id="badge-orders">2</span>
+    </button>
+    <button class="nav-btn" id="nav-products" onclick="goPage('products',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Produits
+    </button>
+    <button class="nav-btn" id="nav-clients" onclick="goPage('clients',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Clients
+    </button>
+    <div class="nav-section-label">Finance</div>
+    <button class="nav-btn" id="nav-payments" onclick="goPage('payments',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      Paiements<span class="nav-badge warning" id="badge-payments">2</span>
+    </button>
+    <button class="nav-btn" id="nav-analytics" onclick="goPage('analytics',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      Analytiques
+    </button>
+    <div class="nav-section-label">Site Web</div>
+    <button class="nav-btn" id="nav-homepage" onclick="goPage('homepage',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      Page d'accueil<div class="sup-badge"></div>
+    </button>
+    <button class="nav-btn" id="nav-ads" onclick="goPage('ads',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      Publicités
+    </button>
+    <button class="nav-btn" id="nav-testimonials" onclick="goPage('testimonials',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Témoignages
+    </button>
+    <div class="nav-section-label">Système</div>
+    <button class="nav-btn" id="nav-alerts" onclick="goPage('alerts',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      Alertes<span class="nav-badge" id="badge-alerts">3</span>
+    </button>
+    <button class="nav-btn" id="nav-admins" onclick="goPage('admins',this)" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Admins
+    </button>
+    <button class="nav-btn" id="nav-logs" onclick="goPage('logs',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Journaux
+    </button>
+    <button class="nav-btn" id="nav-config" onclick="goPage('config',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      Configuration
+    </button>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="../index.html" class="btn btn-outline btn-sm btn-full" style="display:flex;gap:8px;margin-bottom:6px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+      Voir la boutique
+    </a>
+    <button class="btn btn-ghost btn-sm btn-full" onclick="Auth.deconnecter();location.href='connexion.html'" style="display:flex;gap:8px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Déconnexion
+    </button>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<main class="dash-main">
+  <div class="dash-topbar">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <button class="hamburger" onclick="openSidebar()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div>
+        <div class="topbar-title" id="topbar-title">Vue générale</div>
+        <div style="font-size:11px;color:var(--t5);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;" id="topbar-date"></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div style="font-size:12px;color:var(--t3);background:var(--bg2);padding:5px 14px;border-radius:var(--r-full);border:1px solid var(--b1);font-weight:700;" id="topbar-airtel"></div>
+      <div class="avatar avatar-sm" id="tb-avatar" style="cursor:pointer;" onclick="goPage('config',document.getElementById('nav-config'))">GB</div>
+    </div>
+  </div>
+
+  <div class="dash-content">
+
+    <!-- VUE GÉNÉRALE -->
+    <div class="dash-page active" id="page-overview">
+      <div class="banner-dash fu">
+        <div><div class="banner-title">Bonjour, <span id="banner-name">Admin</span></div><div class="banner-sub">Tableau de bord — Irene Habillement</div></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="Notif.show('Rapport','Génération PDF en cours…','info')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>Rapport
+          </button>
+          <button class="btn btn-or btn-sm" onclick="goPage('products',document.getElementById('nav-products'));setTimeout(()=>Modal.open('modal-add-product'),300)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nouveau produit
+          </button>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card gold fu d1">
+          <div class="kpi-head">
+            <div><div class="kpi-label">Revenus ce mois</div><div class="kpi-value" id="kpi-revenue">— USD</div><div class="kpi-trend"><span class="trend-up">+12%</span> vs mois dernier</div></div>
+            <div class="kpi-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          </div>
+          <div class="kpi-spark" id="spark-revenue"></div>
+        </div>
+        <div class="kpi-card green fu d2">
+          <div class="kpi-head">
+            <div><div class="kpi-label">Commandes ce mois</div><div class="kpi-value" id="kpi-orders">0</div><div class="kpi-trend"><span class="trend-up">+8%</span> vs mois dernier</div></div>
+            <div class="kpi-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>
+          </div>
+          <div class="kpi-spark" id="spark-orders"></div>
+        </div>
+        <div class="kpi-card blue fu d3">
+          <div class="kpi-head">
+            <div><div class="kpi-label">Clients actifs</div><div class="kpi-value" id="kpi-clients">0</div><div class="kpi-trend"><span class="trend-up">+5%</span> ce mois</div></div>
+            <div class="kpi-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          </div>
+          <div class="kpi-spark" id="spark-clients"></div>
+        </div>
+        <div class="kpi-card violet fu d4">
+          <div class="kpi-head">
+            <div><div class="kpi-label">Panier moyen</div><div class="kpi-value" id="kpi-basket">— USD</div><div class="kpi-trend"><span class="trend-up">+3.5%</span> cette semaine</div></div>
+            <div class="kpi-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+          </div>
+          <div class="kpi-spark" id="spark-basket"></div>
+        </div>
+      </div>
+      <div class="two-col-graphs">
+        <div class="graph-card fu d5">
+          <div class="graph-head">
+            <div><div class="graph-title">Revenus hebdomadaires</div><div class="graph-sub">7 derniers jours — USD</div></div>
+            <div class="tabs">
+              <button class="tab active">7j</button>
+              <button class="tab">30j</button>
+              <button class="tab">90j</button>
+            </div>
+          </div>
+          <canvas id="revenue-chart" style="width:100%;height:200px;"></canvas>
+        </div>
+        <div class="graph-card fu d6">
+          <div class="graph-head"><div><div class="graph-title">Score clients</div><div class="graph-sub">Répartition</div></div></div>
+          <div style="display:flex;flex-direction:column;gap:14px;margin-top:6px;" id="score-breakdown"></div>
+        </div>
+      </div>
+      <div class="graph-card fu d7">
+        <div class="graph-head">
+          <div><div class="graph-title">Dernières commandes</div><div class="graph-sub">Activité récente</div></div>
+          <button class="btn btn-outline btn-sm" onclick="goPage('orders',document.getElementById('nav-orders'))">Voir tout</button>
+        </div>
+        <div class="table-wrap"><table class="data-table" id="recent-orders-table"></table></div>
+      </div>
+    </div>
+
+    <!-- COMMANDES -->
+    <div class="dash-page" id="page-orders">
+      <div class="page-header">
+        <div class="page-title-block"><h2>Gestion des Commandes</h2><p id="orders-count-text">Chargement…</p></div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline btn-sm" onclick="Notif.show('Export','Export CSV en cours…','info')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Exporter
+          </button>
+          <button class="btn btn-or btn-sm" onclick="Modal.open('modal-add-order')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nouvelle commande
+          </button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
+        <button class="chip active" onclick="filterOrders('tous',this)">Toutes</button>
+        <button class="chip" onclick="filterOrders('en_attente',this)">En attente</button>
+        <button class="chip" onclick="filterOrders('confirmee',this)">Confirmées</button>
+        <button class="chip" onclick="filterOrders('en_livraison',this)">En livraison</button>
+        <button class="chip" onclick="filterOrders('livree',this)">Livrées</button>
+        <button class="chip" onclick="filterOrders('annulee',this)">Annulées</button>
+      </div>
+      <div class="table-wrap"><table class="data-table" id="orders-table"></table></div>
+    </div>
+
+    <!-- PRODUITS -->
+    <div class="dash-page" id="page-products">
+      <div class="page-header">
+        <div class="page-title-block"><h2>Catalogue Produits</h2><p id="prod-count-text">Chargement…</p></div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-outline btn-sm" onclick="Notif.show('Export','Export CSV en cours…','info')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>CSV
+          </button>
+          <button class="btn btn-or btn-sm" onclick="Modal.open('modal-add-product')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ajouter produit
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="data-table" id="products-table"></table></div>
+    </div>
+
+    <!-- CLIENTS -->
+    <div class="dash-page" id="page-clients">
+      <div class="page-header">
+        <div class="page-title-block"><h2>Gestion des Clients</h2><p id="clients-count-text">Chargement…</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <div class="input-wrap" style="width:220px;">
+            <span class="input-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>
+            <input class="input" type="search" placeholder="Rechercher…" oninput="searchClients(this.value)" style="padding-left:38px;">
+          </div>
+          <button class="btn btn-or btn-sm" onclick="Modal.open('modal-add-client')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ajouter client
+          </button>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
+        <button class="chip active" onclick="filterClients('tous',this)">Tous</button>
+        <button class="chip" onclick="filterClients('vip',this)">VIP</button>
+        <button class="chip" onclick="filterClients('normal',this)">Normaux</button>
+        <button class="chip" onclick="filterClients('suspect',this)">Suspects</button>
+        <button class="chip" onclick="filterClients('bloque',this)">Bloqués</button>
+      </div>
+      <div class="table-wrap"><table class="data-table" id="clients-table"></table></div>
+    </div>
+
+    <!-- PAIEMENTS -->
+    <div class="dash-page" id="page-payments">
+      <div class="page-header"><div class="page-title-block"><h2>Gestion des Paiements</h2><p>Validation Airtel Money · Délai max 2h</p></div></div>
+      <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:22px;">
+        <div class="kpi-card gold"><div class="kpi-label">En attente</div><div class="kpi-value" style="font-size:1.8rem;" id="pay-pending">2</div></div>
+        <div class="kpi-card green"><div class="kpi-label">Validés ce mois</div><div class="kpi-value" style="font-size:1.8rem;">46</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Revenus validés</div><div class="kpi-value" style="font-size:1.4rem;">3 280 USD</div></div>
+      </div>
+      <div class="graph-card">
+        <div class="graph-head"><div><div class="graph-title">Paiements en attente</div></div></div>
+        <div class="table-wrap"><table class="data-table" id="payments-table"></table></div>
+      </div>
+    </div>
+
+    <!-- ANALYTIQUES -->
+    <div class="dash-page" id="page-analytics">
+      <div class="page-header"><div class="page-title-block"><h2>Analytiques</h2><p>Statistiques avancées de la boutique</p></div></div>
+      <div class="kpi-grid" style="margin-bottom:22px;">
+        <div class="kpi-card gold"><div class="kpi-label">CA total</div><div class="kpi-value" id="ana-ca">—</div></div>
+        <div class="kpi-card green"><div class="kpi-label">Commandes livrées</div><div class="kpi-value" id="ana-del">—</div></div>
+        <div class="kpi-card blue"><div class="kpi-label">Score moyen clients</div><div class="kpi-value" id="ana-score">—</div></div>
+        <div class="kpi-card violet"><div class="kpi-label">Produits actifs</div><div class="kpi-value" id="ana-prods">—</div></div>
+      </div>
+      <div class="two-col-graphs">
+        <div class="graph-card">
+          <div class="graph-head"><div><div class="graph-title">Ventes par catégorie</div><div class="graph-sub">Basé sur les produits actifs</div></div></div>
+          <canvas id="cat-chart" style="width:100%;height:200px;"></canvas>
+        </div>
+        <div class="graph-card">
+          <div class="graph-head"><div><div class="graph-title">Top produits</div><div class="graph-sub">Par nombre de ventes</div></div></div>
+          <div id="top-products-list" style="display:flex;flex-direction:column;gap:11px;margin-top:4px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE D'ACCUEIL CMS -->
+    <div class="dash-page" id="page-homepage">
+      <div class="page-header">
+        <div class="page-title-block"><h2>Contrôle de la Page d'accueil</h2><p>Modifiez tout le contenu visible par vos visiteurs en temps réel</p></div>
+        <a href="../index.html" target="_blank" class="btn btn-or btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15,3 21,3 21,9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          Voir la boutique
+        </a>
+      </div>
+      <div class="config-grid">
+        <div class="graph-card">
+          <div class="graph-title" style="margin-bottom:18px;">Section Hero</div>
+          <div class="form-group"><label>Accroche ligne 1</label><input class="input" id="cms-t1" placeholder="La mode africaine"></div>
+          <div class="form-group"><label>Accroche ligne 2</label><input class="input" id="cms-t2" placeholder="dans toute sa"></div>
+          <div class="form-group"><label>Mot principal (en or italique)</label><input class="input" id="cms-em" placeholder="splendeur"></div>
+          <div class="form-group"><label>Texte descriptif</label><textarea class="input" id="cms-sub" rows="3"></textarea></div>
+          <div class="form-group"><label>Bouton principal</label><input class="input" id="cms-cta1"></div>
+          <div class="form-group"><label>Bouton secondaire</label><input class="input" id="cms-cta2"></div>
+          <button class="btn btn-or btn-sm" onclick="saveCmsHero()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+            Sauvegarder le hero
+          </button>
+        </div>
+        <div class="graph-card">
+          <div class="graph-title" style="margin-bottom:18px;">Bannière Promotionnelle</div>
+          <div class="form-group">
+            <label>Bannière active</label>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="cms-banner-active" onchange="saveCmsBanner()">
+              <div class="toggle-track"><div class="toggle-thumb"></div></div>
+              <span style="font-size:13px;color:var(--t2);">Visible sur la boutique</span>
+            </label>
+          </div>
+          <div class="form-group"><label>Titre de la bannière</label><input class="input" id="cms-banner-title"></div>
+          <div class="form-group"><label>Sous-titre / Description</label><input class="input" id="cms-banner-sub"></div>
+          <div class="form-group"><label>Date de fin du compte à rebours</label><input class="input" type="datetime-local" id="cms-banner-date"></div>
+          <button class="btn btn-or btn-sm" onclick="saveCmsBanner()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+            Sauvegarder la bannière
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBLICITÉS -->
+    <div class="dash-page" id="page-ads">
+      <div class="page-header">
+        <div class="page-title-block"><h2>Gestion des Publicités</h2><p>Contrôlez les annonces visibles sur la page d'accueil</p></div>
+        <button class="btn btn-or btn-sm" onclick="Modal.open('modal-add-ad')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Nouvelle annonce
+        </button>
+      </div>
+      <div id="ads-list"></div>
+    </div>
+
+    <!-- TÉMOIGNAGES -->
+    <div class="dash-page" id="page-testimonials">
+      <div class="page-header">
+        <div class="page-title-block"><h2>Gestion des Témoignages</h2><p>Contrôlez les avis clients visibles sur la boutique</p></div>
+        <button class="btn btn-or btn-sm" onclick="Modal.open('modal-add-testi')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter témoignage
+        </button>
+      </div>
+      <div id="testis-list"></div>
+    </div>
+
+    <!-- ALERTES -->
+    <div class="dash-page" id="page-alerts">
+      <div class="page-header"><div class="page-title-block"><h2>Centre d'Alertes</h2><p>Événements nécessitant votre attention</p></div></div>
+      <div id="alerts-list"></div>
+    </div>
+
+    <!-- ADMINS -->
+    <div class="dash-page" id="page-admins">
+      <div class="page-header">
+        <div class="page-title-block"><h2>Gestion des Admins</h2><p>Exclusif Super Admin — Accès et rôles</p></div>
+        <button class="btn btn-or btn-sm" onclick="Notif.show('Admin','Création d\'admin disponible en V2','info')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nouvel admin
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Admin</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr></thead>
+          <tbody id="admins-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- JOURNAUX -->
+    <div class="dash-page" id="page-logs">
+      <div class="page-header"><div class="page-title-block"><h2>Journaux d'Activité</h2><p>Historique complet des actions</p></div></div>
+      <div class="graph-card"><div id="logs-list"></div></div>
+    </div>
+
+    <!-- CONFIGURATION -->
+    <div class="dash-page" id="page-config">
+      <div class="page-header"><div class="page-title-block"><h2>Configuration de la Boutique</h2><p>Paramètres généraux et score client</p></div></div>
+      <div class="config-grid">
+        <div class="graph-card">
+          <div class="graph-title" style="margin-bottom:18px;">Informations boutique</div>
+          <div class="form-group"><label>Nom de la boutique</label><input class="input" id="cfg-name"></div>
+          <div class="form-group"><label>Slogan</label><input class="input" id="cfg-slogan"></div>
+          <div class="form-group"><label>Numéro Airtel Money</label><input class="input" id="cfg-airtel"></div>
+          <div class="form-group"><label>WhatsApp support</label><input class="input" id="cfg-wa"></div>
+          <div class="form-group"><label>Email de contact</label><input class="input" id="cfg-email"></div>
+          <div class="form-group"><label>Ville de livraison</label><input class="input" id="cfg-ville"></div>
+          <div class="form-group"><label>Frais de livraison (USD)</label><input class="input" type="number" id="cfg-frais" step="0.5"></div>
+          <button class="btn btn-or btn-sm" onclick="saveConfig()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+            Sauvegarder
+          </button>
+        </div>
+        <div class="graph-card">
+          <div class="graph-title" style="margin-bottom:18px;">Score de confiance client</div>
+          <div class="form-group">
+            <label>Score minimum pour commander : <strong id="val-min">25</strong></label>
+            <input type="range" min="0" max="50" value="25" id="cfg-score-min" oninput="document.getElementById('val-min').textContent=this.value">
+          </div>
+          <div class="form-group">
+            <label>Seuil statut Suspect : <strong id="val-sus">50</strong></label>
+            <input type="range" min="20" max="70" value="50" id="cfg-score-sus" oninput="document.getElementById('val-sus').textContent=this.value">
+          </div>
+          <div class="form-group">
+            <label>Seuil statut VIP : <strong id="val-vip">80</strong></label>
+            <input type="range" min="60" max="100" value="80" id="cfg-score-vip" oninput="document.getElementById('val-vip').textContent=this.value">
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg2);border-radius:var(--r-sm);border:1px solid var(--b1);margin-bottom:18px;">
+            <div><div style="font-size:13.5px;font-weight:700;">Soldes globales activées</div><div style="font-size:12px;color:var(--t3);">Badge SOLDES sur tous les produits</div></div>
+            <label class="toggle-wrap"><input type="checkbox" id="cfg-soldes"><div class="toggle-track"><div class="toggle-thumb"></div></div></label>
+          </div>
+          <button class="btn btn-or btn-sm" onclick="saveConfig()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+            Sauvegarder
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end dash-content -->
+</main>
+</div><!-- end dash-layout -->
+
+<!-- PANNEAU CLIENT -->
+<div class="side-panel" id="client-panel">
+  <div class="sp-head">
+    <div class="sp-title">Fiche Client</div>
+    <button class="modal-close" onclick="document.getElementById('client-panel').classList.remove('open')">&#215;</button>
+  </div>
+  <div class="sp-body" id="client-panel-body"></div>
+</div>
+
+<!-- PANNEAU PRODUIT -->
+<div class="side-panel" id="product-panel">
+  <div class="sp-head">
+    <div class="sp-title">Détail Produit</div>
+    <button class="modal-close" onclick="document.getElementById('product-panel').classList.remove('open')">&#215;</button>
+  </div>
+  <div class="sp-body" id="product-panel-body"></div>
+</div>
+
+<!-- PANNEAU COMMANDE -->
+<div class="side-panel" id="order-panel">
+  <div class="sp-head">
+    <div class="sp-title">Détail Commande</div>
+    <button class="modal-close" onclick="document.getElementById('order-panel').classList.remove('open')">&#215;</button>
+  </div>
+  <div class="sp-body" id="order-panel-body"></div>
+</div>
+
+<!-- ════ MODALS ════ -->
+
+<!-- Ajout Produit -->
+<div class="modal-overlay" id="modal-add-product" style="display:none;">
+  <div class="modal modal-lg">
+    <div class="modal-header"><h2 class="modal-title">Ajouter un Produit</h2><button class="modal-close" onclick="Modal.close('modal-add-product')">&#215;</button></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div>
+        <div class="form-group"><label>Nom du produit *</label><input class="input" id="np-nom" placeholder="Ex: Robe Wax Kinshasa Premium"></div>
+        <div class="form-group"><label>Catégorie *</label>
+          <select class="input" id="np-cat">
+            <option value="robes">Robes</option><option value="ensembles">Ensembles</option>
+            <option value="boubous">Boubous</option><option value="vestes">Vestes</option>
+            <option value="jupes">Jupes</option><option value="hommes">Hommes</option>
+            <option value="accessoires">Accessoires</option><option value="ceremonie">Cérémonie</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group"><label>Prix normal (USD) *</label><input type="number" class="input" id="np-prix" placeholder="28.00" step="0.5"></div>
+          <div class="form-group"><label>Prix promo (USD)</label><input type="number" class="input" id="np-promo" placeholder="—" step="0.5"></div>
+        </div>
+        <div class="form-group"><label>Stock initial *</label><input type="number" class="input" id="np-stock" placeholder="10"></div>
+        <div class="form-group"><label>Description</label><textarea class="input" id="np-desc" rows="4" placeholder="Description détaillée du produit…"></textarea></div>
+        <div class="form-group"><label>Emoji / Image représentative</label><input class="input" id="np-emoji" placeholder="👗" maxlength="4"></div>
+      </div>
+      <div>
+        <div class="form-group"><label>Badge</label>
+          <select class="input" id="np-badge">
+            <option value="">Aucun</option><option value="nouveau">Nouveau</option>
+            <option value="promo">Promo</option><option value="populaire">Populaire</option>
+            <option value="soldes">Soldes</option><option value="limite">Limité</option>
+            <option value="exclusif">Exclusif</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Tailles disponibles</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <label class="check-wrap"><input type="checkbox" class="np-taille" value="XS"><div class="check-box"></div>XS</label>
+            <label class="check-wrap"><input type="checkbox" class="np-taille" value="S" checked><div class="check-box"></div>S</label>
+            <label class="check-wrap"><input type="checkbox" class="np-taille" value="M" checked><div class="check-box"></div>M</label>
+            <label class="check-wrap"><input type="checkbox" class="np-taille" value="L" checked><div class="check-box"></div>L</label>
+            <label class="check-wrap"><input type="checkbox" class="np-taille" value="XL" checked><div class="check-box"></div>XL</label>
+            <label class="check-wrap"><input type="checkbox" class="np-taille" value="XXL"><div class="check-box"></div>XXL</label>
+            <label class="check-wrap"><input type="checkbox" class="np-taille" value="unique"><div class="check-box"></div>Unique</label>
+          </div>
+        </div>
+        <div class="form-group"><label>Couleurs disponibles (séparées par virgule)</label><input class="input" id="np-couleurs" placeholder="Multicolore, Rouge/Or, Bleu/Or"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg2);border-radius:var(--r-sm);border:1px solid var(--b1);margin-bottom:14px;">
+          <div><div style="font-size:13px;font-weight:700;">Produit en vedette</div><div style="font-size:12px;color:var(--t3);">Affiché en priorité</div></div>
+          <label class="toggle-wrap"><input type="checkbox" id="np-vedette"><div class="toggle-track"><div class="toggle-thumb"></div></label>
+        </div>
+        <div class="upload-zone">
+          <input type="file" multiple accept="image/*">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--t4)" stroke-width="1.5" style="margin:0 auto 10px;display:block;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div class="upload-title">Glissez vos photos ici</div>
+          <div class="upload-sub">JPG, PNG, WebP · Max 5 Mo · 8 images max</div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Modal.close('modal-add-product')">Annuler</button>
+      <button class="btn btn-or" onclick="addProduct()">Ajouter le produit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modifier Produit -->
+<div class="modal-overlay" id="modal-edit-product" style="display:none;">
+  <div class="modal modal-lg">
+    <div class="modal-header"><h2 class="modal-title">Modifier le Produit</h2><button class="modal-close" onclick="Modal.close('modal-edit-product')">&#215;</button></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div>
+        <div class="form-group"><label>Nom du produit *</label><input class="input" id="ep-nom"></div>
+        <div class="form-group"><label>Catégorie *</label>
+          <select class="input" id="ep-cat">
+            <option value="robes">Robes</option><option value="ensembles">Ensembles</option>
+            <option value="boubous">Boubous</option><option value="vestes">Vestes</option>
+            <option value="jupes">Jupes</option><option value="hommes">Hommes</option>
+            <option value="accessoires">Accessoires</option><option value="ceremonie">Cérémonie</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div class="form-group"><label>Prix normal (USD)</label><input type="number" class="input" id="ep-prix" step="0.5"></div>
+          <div class="form-group"><label>Prix promo (USD)</label><input type="number" class="input" id="ep-promo" step="0.5"></div>
+        </div>
+        <div class="form-group"><label>Stock</label><input type="number" class="input" id="ep-stock"></div>
+        <div class="form-group"><label>Description</label><textarea class="input" id="ep-desc" rows="4"></textarea></div>
+        <div class="form-group"><label>Emoji</label><input class="input" id="ep-emoji" maxlength="4"></div>
+      </div>
+      <div>
+        <div class="form-group"><label>Badge</label>
+          <select class="input" id="ep-badge">
+            <option value="">Aucun</option><option value="nouveau">Nouveau</option>
+            <option value="promo">Promo</option><option value="populaire">Populaire</option>
+            <option value="soldes">Soldes</option><option value="limite">Limité</option>
+            <option value="exclusif">Exclusif</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg2);border-radius:var(--r-sm);border:1px solid var(--b1);margin-bottom:14px;">
+          <div><div style="font-size:13px;font-weight:700;">Produit actif</div><div style="font-size:12px;color:var(--t3);">Visible dans la boutique</div></div>
+          <label class="toggle-wrap"><input type="checkbox" id="ep-actif"><div class="toggle-track"><div class="toggle-thumb"></div></label>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--bg2);border-radius:var(--r-sm);border:1px solid var(--b1);">
+          <div><div style="font-size:13px;font-weight:700;">En vedette</div><div style="font-size:12px;color:var(--t3);">Affiché en priorité</div></div>
+          <label class="toggle-wrap"><input type="checkbox" id="ep-vedette"><div class="toggle-track"><div class="toggle-thumb"></div></label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Modal.close('modal-edit-product')">Annuler</button>
+      <button class="btn btn-or" onclick="saveEditProduct()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ajout Client -->
+<div class="modal-overlay" id="modal-add-client" style="display:none;">
+  <div class="modal">
+    <div class="modal-header"><h2 class="modal-title">Ajouter un Client</h2><button class="modal-close" onclick="Modal.close('modal-add-client')">&#215;</button></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div class="form-group"><label>Prénom *</label><input class="input" id="nc-prenom" placeholder="Marie"></div>
+      <div class="form-group"><label>Nom *</label><input class="input" id="nc-nom" placeholder="Kabongo"></div>
+    </div>
+    <div class="form-group"><label>Email *</label><input type="email" class="input" id="nc-email" placeholder="marie.k@email.com"></div>
+    <div class="form-group"><label>Téléphone *</label><input type="tel" class="input" id="nc-tel" placeholder="+243 812 345 678"></div>
+    <div class="form-group"><label>Score initial (0–100)</label><input type="number" class="input" id="nc-score" value="50" min="0" max="100"></div>
+    <div class="form-group"><label>Notes internes</label><textarea class="input" id="nc-notes" rows="2" placeholder="Observations privées…"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Modal.close('modal-add-client')">Annuler</button>
+      <button class="btn btn-or" onclick="addClient()">Créer le client</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ajout Commande -->
+<div class="modal-overlay" id="modal-add-order" style="display:none;">
+  <div class="modal">
+    <div class="modal-header"><h2 class="modal-title">Nouvelle Commande</h2><button class="modal-close" onclick="Modal.close('modal-add-order')">&#215;</button></div>
+    <div class="form-group"><label>Client *</label>
+      <select class="input" id="no-client" onchange="fillClientAddr(this.value)"></select>
+    </div>
+    <div class="form-group"><label>Produit *</label>
+      <select class="input" id="no-product" onchange="fillProdPrice(this.value)"></select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group"><label>Quantité</label><input type="number" class="input" id="no-qte" value="1" min="1"></div>
+      <div class="form-group"><label>Montant total (USD)</label><input type="number" class="input" id="no-total" step="0.5"></div>
+    </div>
+    <div class="form-group"><label>Mode de paiement</label>
+      <select class="input" id="no-paiement">
+        <option value="airtel">Airtel Money</option>
+        <option value="livraison">Paiement à la livraison</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Adresse de livraison</label><input class="input" id="no-adresse" placeholder="Ex: 45 Av. Kasa-Vubu, Gombe, Kinshasa"></div>
+    <div class="form-group"><label>Notes</label><textarea class="input" id="no-notes" rows="2" placeholder="Instructions particulières…"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Modal.close('modal-add-order')">Annuler</button>
+      <button class="btn btn-or" onclick="addOrder()">Créer la commande</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ajout Annonce -->
+<div class="modal-overlay" id="modal-add-ad" style="display:none;">
+  <div class="modal">
+    <div class="modal-header"><h2 class="modal-title">Nouvelle Annonce Publicitaire</h2><button class="modal-close" onclick="Modal.close('modal-add-ad')">&#215;</button></div>
+    <div class="form-group"><label>Titre *</label><input class="input" id="na-titre" placeholder="Collection Cérémonie 2025"></div>
+    <div class="form-group"><label>Sous-titre</label><input class="input" id="na-sous" placeholder="Les plus belles pièces pour vos grands moments"></div>
+    <div class="form-group"><label>Badge / Étiquette</label><input class="input" id="na-badge" placeholder="Nouveau, Promo, Exclusif…"></div>
+    <div class="form-group"><label>Emoji représentatif</label><input class="input" id="na-emoji" placeholder="👗" maxlength="4"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Modal.close('modal-add-ad')">Annuler</button>
+      <button class="btn btn-or" onclick="addAd()">Publier l'annonce</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ajout Témoignage -->
+<div class="modal-overlay" id="modal-add-testi" style="display:none;">
+  <div class="modal">
+    <div class="modal-header"><h2 class="modal-title">Ajouter un Témoignage</h2><button class="modal-close" onclick="Modal.close('modal-add-testi')">&#215;</button></div>
+    <div class="form-group"><label>Nom du client *</label><input class="input" id="nt-nom" placeholder="Marie K."></div>
+    <div class="form-group"><label>Ville</label><input class="input" id="nt-ville" placeholder="Gombe, Kinshasa"></div>
+    <div class="form-group"><label>Note (1–5)</label>
+      <select class="input" id="nt-note">
+        <option value="5">5 étoiles — Excellent</option><option value="4">4 étoiles — Très bien</option>
+        <option value="3">3 étoiles — Bien</option><option value="2">2 étoiles — Moyen</option>
+        <option value="1">1 étoile — Insuffisant</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Témoignage *</label><textarea class="input" id="nt-texte" rows="4" placeholder="Ce que le client a dit…"></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="Modal.close('modal-add-testi')">Annuler</button>
+      <button class="btn btn-or" onclick="addTesti()">Publier</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+// ══ DASHBOARD SCRIPTS ══
+
+let _editProdId = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (Auth.garder('connexion.html')) return;
+  if (Auth.garderAdmin('../index.html')) return;
+
+  const u = Auth.get();
+  if (u) {
+    ['sb-avatar','tb-avatar'].forEach(id => { const el=document.getElementById(id); if(el) el.textContent=u.initiales; });
+    document.getElementById('sb-name').textContent  = u.prenom + ' ' + u.nom;
+    document.getElementById('sb-role').textContent  = u.role === 'super_admin' ? 'Super Administrateur' : 'Administrateur';
+    document.getElementById('banner-name').textContent = u.prenom;
+    if (u.role === 'super_admin') document.getElementById('nav-admins').style.display = '';
+  }
+
+  const cfg = Config.get();
+  document.getElementById('topbar-airtel').textContent = cfg.airtelNumero || '+243 991 276 769';
+  document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  // KPIs
+  const stats = Commandes.stats();
+  setTimeout(() => {
+    Utils.animCounter(document.getElementById('kpi-orders'),  0, stats.total, 1100);
+    Utils.animCounter(document.getElementById('kpi-clients'), 0, Clients.tous().length, 1300);
+    document.getElementById('kpi-revenue').textContent = Fmt.nb(stats.ca) + ' USD';
+    document.getElementById('kpi-basket').textContent  = (stats.ca / Math.max(1, stats.total)).toFixed(2) + ' USD';
+  }, 300);
+
+  // Sparklines
+  Graphiques.spark(document.getElementById('spark-revenue'),  [65,80,72,90,85,110,95], 'var(--or)');
+  Graphiques.spark(document.getElementById('spark-orders'),   [4,7,5,9,8,12,10],       'var(--vert)');
+  Graphiques.spark(document.getElementById('spark-clients'),  [290,298,302,305,308,310,312], 'var(--bleu)');
+  Graphiques.spark(document.getElementById('spark-basket'),   [32,33,31,35,34,36,34.5], 'var(--violet-l)');
+
+  // Graphique revenus
+  setTimeout(() => {
+    Graphiques.barres(document.getElementById('revenue-chart'), [580,720,650,890,760,940,810], ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']);
+    renderScoreBreakdown();
+    renderRecentOrders();
+    renderProductsTable();
+    renderOrdersTable();
+    renderClientsTable();
+    renderPaymentsTable();
+    renderAds();
+    renderTestis();
+    renderAlerts();
+    renderLogs();
+    renderAdmins();
+    renderAnalytics();
+    loadCmsFields();
+    loadConfigFields();
+    populateSelects();
+  }, 400);
+});
+
+// ── Navigation ──
+const PAGE_TITLES = { overview:'Vue générale', orders:'Commandes', products:'Produits', clients:'Clients', payments:'Paiements', analytics:'Analytiques', homepage:'Page d\'accueil', ads:'Publicités', testimonials:'Témoignages', alerts:'Alertes', admins:'Admins', logs:'Journaux', config:'Configuration' };
+
+function goPage(page, btn) {
+  document.querySelectorAll('.dash-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) el.classList.add('active');
+  if (btn) btn.classList.add('active');
+  document.getElementById('topbar-title').textContent = PAGE_TITLES[page] || page;
+  closeSidebar();
+}
+function openSidebar()  { document.getElementById('sidebar').classList.add('open'); document.getElementById('sidebar-overlay').style.display='block'; }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebar-overlay').style.display='none'; }
+
+// ── Score breakdown ──
+function renderScoreBreakdown() {
+  const cl = Clients.tous();
+  const cats = [{label:'VIP (≥80)',color:'var(--or)',count:cl.filter(c=>c.statut==='vip').length},{label:'Normal (50-79)',color:'var(--vert)',count:cl.filter(c=>c.statut==='normal').length},{label:'Suspect (25-49)',color:'var(--ambre)',count:cl.filter(c=>c.statut==='suspect').length},{label:'Bloqué (<25)',color:'var(--rouge)',count:cl.filter(c=>c.statut==='bloque').length}];
+  document.getElementById('score-breakdown').innerHTML = cats.map(c=>`
+    <div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12.5px;font-weight:700;">${c.label}</span><span style="font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:${c.color};">${c.count}</span></div>
+      <div class="progress"><div class="progress-fill" style="width:${Math.round(c.count/Math.max(1,cl.length)*100)}%;background:${c.color};"></div></div>
+    </div>`).join('');
+}
+
+// ── Tables ──
+function renderRecentOrders() {
+  const cmds = Commandes.toutes().slice(0,5);
+  document.getElementById('recent-orders-table').innerHTML = `
+    <thead><tr><th>Référence</th><th>Client</th><th>Statut</th><th>Montant</th><th>Date</th><th>Actions</th></tr></thead>
+    <tbody>${cmds.map(c=>`
+      <tr>
+        <td><span style="font-family:'DM Mono',monospace;font-size:12px;">${c.ref}</span></td>
+        <td style="font-weight:600;">${c.client}</td>
+        <td><span class="badge ${Fmt.statutClass(c.statut)}">${Fmt.statutLabel(c.statut)}</span></td>
+        <td style="font-family:'Playfair Display',serif;font-weight:700;color:var(--or-d);">${Fmt.prix(c.total)}</td>
+        <td style="color:var(--t4);">${Fmt.dateCourt(c.date)}</td>
+        <td class="row-actions">
+          <button class="btn btn-outline btn-xs" onclick="openOrderPanel('${c.id}')">Voir</button>
+        </td>
+      </tr>`).join('')}</tbody>`;
+}
+
+function renderOrdersTable(filtre='tous') {
+  const cmds = Commandes.parStatut(filtre);
+  document.getElementById('orders-count-text').textContent = `${cmds.length} commande(s) — CA: ${Fmt.prix(cmds.filter(c=>c.statut!=='annulee').reduce((s,c)=>s+c.total,0))}`;
+  document.getElementById('orders-table').innerHTML = `
+    <thead><tr><th>Référence</th><th>Client</th><th>Produit(s)</th><th>Statut</th><th>Paiement</th><th>Total</th><th>Date</th><th>Actions</th></tr></thead>
+    <tbody>${cmds.map(c=>`
+      <tr>
+        <td><span style="font-family:'DM Mono',monospace;font-size:12px;">${c.ref}</span></td>
+        <td style="font-weight:600;">${c.client}</td>
+        <td style="color:var(--t3);font-size:12.5px;">${c.produits.map(p=>p.nom).join(', ')}</td>
+        <td><span class="badge ${Fmt.statutClass(c.statut)}">${Fmt.statutLabel(c.statut)}</span></td>
+        <td><span class="badge badge-neutre">${c.paiement==='airtel'?'Airtel Money':'Livraison'}</span></td>
+        <td style="font-family:'Playfair Display',serif;font-weight:700;color:var(--or-d);">${Fmt.prix(c.total)}</td>
+        <td style="color:var(--t4);">${Fmt.dateCourt(c.date)}</td>
+        <td class="row-actions">
+          <button class="btn btn-outline btn-xs" onclick="openOrderPanel('${c.id}')">Détails</button>
+          <button class="btn btn-danger btn-xs" onclick="if(confirm('Supprimer cette commande ?'))deleteOrder('${c.id}')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+        </td>
+      </tr>`).join('')}</tbody>`;
+}
+function filterOrders(f,btn) {
+  document.querySelectorAll('#page-orders .chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active'); renderOrdersTable(f);
+}
+function deleteOrder(id) { Commandes.supprimer(id); renderOrdersTable(); renderRecentOrders(); }
+
+function renderProductsTable() {
+  const prods = Produits.tous();
+  const stats = Produits.stats();
+  document.getElementById('prod-count-text').textContent = `${stats.total} actifs · ${stats.rupture} rupture(s) · ${stats.faible} stock faible`;
+  document.getElementById('products-table').innerHTML = `
+    <thead><tr><th>Produit</th><th>Catégorie</th><th>Badge</th><th>Prix</th><th>Stock</th><th>Note</th><th>Statut</th><th>Actions</th></tr></thead>
+    <tbody>${prods.map(p=>{
+      const b = Fmt.badgeTag(p.badge);
+      const sc = p.stock===0?'var(--rouge)':p.stock<=5?'var(--ambre)':'var(--vert-d)';
+      return `<tr style="${!p.actif?'opacity:0.5;':''}" >
+        <td><div style="display:flex;align-items:center;gap:10px;">
+          <div class="prod-ico-sm">${p.images[0]}</div>
+          <div><div style="font-weight:700;font-size:13.5px;">${p.nom}</div><div style="font-size:11.5px;color:var(--t4);">${p.id}</div></div>
+        </div></td>
+        <td><span class="badge badge-neutre">${p.cat}</span></td>
+        <td>${b?`<span class="tag ${b.c}">${b.l}</span>`:'-'}</td>
+        <td style="font-family:'Playfair Display',serif;font-weight:700;color:var(--or-d);">
+          ${Fmt.prix(p.prixPromo||p.prix)}
+          ${p.prixPromo?`<div style="font-size:11px;color:var(--t5);text-decoration:line-through;">${Fmt.prix(p.prix)}</div>`:''}
+        </td>
+        <td><span style="font-family:'DM Mono',monospace;font-size:14px;font-weight:700;color:${sc};">${p.stock}</span></td>
+        <td style="color:var(--or);">${Fmt.etoiles(p.note)}</td>
+        <td><span class="badge ${p.actif?'badge-vert':'badge-rouge'}">${p.actif?'Actif':'Inactif'}</span></td>
+        <td class="row-actions">
+          <button class="btn btn-outline btn-xs" onclick="openEditProduct('${p.id}')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+          <button class="btn btn-xs" style="background:var(--ambre-pale);color:var(--ambre);border:1px solid rgba(154,104,32,0.22);" onclick="toggleProd('${p.id}',${p.actif})">
+            ${p.actif?'Désactiver':'Activer'}
+          </button>
+          <button class="btn btn-danger btn-xs" onclick="if(confirm('Supprimer ce produit ?')){Produits.supprimer('${p.id}');renderProductsTable();}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+        </td>
+      </tr>`;}).join('')}</tbody>`;
+}
+
+function openEditProduct(id) {
+  const p = Produits.parId(id); if (!p) return;
+  _editProdId = id;
+  document.getElementById('ep-nom').value   = p.nom;
+  document.getElementById('ep-cat').value   = p.cat;
+  document.getElementById('ep-prix').value  = p.prix;
+  document.getElementById('ep-promo').value = p.prixPromo || '';
+  document.getElementById('ep-stock').value = p.stock;
+  document.getElementById('ep-desc').value  = p.desc || '';
+  document.getElementById('ep-emoji').value = p.images[0] || '';
+  document.getElementById('ep-badge').value = p.badge || '';
+  document.getElementById('ep-actif').checked   = p.actif;
+  document.getElementById('ep-vedette').checked = p.vedette;
+  Modal.open('modal-edit-product');
+}
+function saveEditProduct() {
+  if (!_editProdId) return;
+  Produits.modifier(_editProdId, {
+    nom: document.getElementById('ep-nom').value,
+    cat: document.getElementById('ep-cat').value,
+    prix: parseFloat(document.getElementById('ep-prix').value),
+    prixPromo: parseFloat(document.getElementById('ep-promo').value)||null,
+    stock: parseInt(document.getElementById('ep-stock').value),
+    desc: document.getElementById('ep-desc').value,
+    images: [document.getElementById('ep-emoji').value||'👗'],
+    badge: document.getElementById('ep-badge').value||null,
+    actif: document.getElementById('ep-actif').checked,
+    vedette: document.getElementById('ep-vedette').checked,
+  });
+  Modal.close('modal-edit-product'); _editProdId=null; renderProductsTable();
+}
+function toggleProd(id, actif) {
+  if (actif) Produits.supprimer(id); else Produits.restaurer(id);
+  renderProductsTable();
+}
+function addProduct() {
+  const nom = document.getElementById('np-nom').value.trim();
+  const prix = parseFloat(document.getElementById('np-prix').value);
+  const stock = parseInt(document.getElementById('np-stock').value);
+  if (!nom || !prix || isNaN(stock)) { Notif.show('Champs requis','Remplissez les champs obligatoires.','warning'); return; }
+  const tailles = [...document.querySelectorAll('.np-taille:checked')].map(i=>i.value);
+  Produits.ajouter({
+    nom, cat: document.getElementById('np-cat').value, prix,
+    prixPromo: parseFloat(document.getElementById('np-promo').value)||null,
+    stock, desc: document.getElementById('np-desc').value,
+    images: [document.getElementById('np-emoji').value||'👗'],
+    badge: document.getElementById('np-badge').value||null,
+    tailles: tailles.length?tailles:['S','M','L'],
+    couleurs: (document.getElementById('np-couleurs').value||'Multicolore').split(',').map(s=>s.trim()),
+    vedette: document.getElementById('np-vedette').checked,
+    note: 0, ventes: 0,
+  });
+  Modal.close('modal-add-product'); renderProductsTable();
+  ['np-nom','np-prix','np-promo','np-stock','np-desc','np-emoji','np-couleurs'].forEach(id=>document.getElementById(id).value='');
+}
+
+function renderClientsTable(filtre='tous') {
+  const cl = Clients.parStatut(filtre);
+  document.getElementById('clients-count-text').textContent = `${cl.length} client(s) — Score moyen: ${Math.round(cl.reduce((s,c)=>s+c.score,0)/Math.max(1,cl.length))}/100`;
+  document.getElementById('clients-table').innerHTML = `
+    <thead><tr><th>Client</th><th>Contact</th><th>Score</th><th>Statut</th><th>Commandes</th><th>Dépensé</th><th>Actions</th></tr></thead>
+    <tbody>${cl.map(c=>{
+      const s = Fmt.scoreStatut(c.score);
+      return `<tr>
+        <td><div style="display:flex;align-items:center;gap:10px;">
+          <div class="avatar avatar-xs">${Fmt.initiales(c.prenom,c.nom)}</div>
+          <div><div style="font-weight:700;">${c.prenom} ${c.nom}</div><div style="font-size:11.5px;color:var(--t4);">${c.id}</div></div>
+        </div></td>
+        <td><div style="font-size:12.5px;">${c.email}</div><div style="font-size:12px;color:var(--t4);">${c.tel}</div></td>
+        <td><div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-family:'DM Mono',monospace;font-size:14px;font-weight:700;color:${s.couleur};">${c.score}</span>
+          <div class="score-bar"><div class="score-fill ${s.fill}" style="width:${c.score}%;"></div></div>
+        </div></td>
+        <td><span class="badge ${s.classe}">${s.label}</span></td>
+        <td style="font-family:'DM Mono',monospace;font-weight:700;text-align:center;">${c.commandes}</td>
+        <td style="font-family:'Playfair Display',serif;font-weight:700;color:var(--or-d);">${Fmt.prix(c.depense)}</td>
+        <td class="row-actions">
+          <button class="btn btn-outline btn-xs" onclick="openClientPanel('${c.id}')">Détails</button>
+          ${c.statut==='bloque'
+            ?`<button class="btn btn-success btn-xs" onclick="Clients.debloquer('${c.id}');renderClientsTable()">Débloquer</button>`
+            :c.score<50?`<button class="btn btn-danger btn-xs" onclick="Clients.bloquer('${c.id}');renderClientsTable()">Bloquer</button>`:''}
+          <button class="btn btn-danger btn-xs" onclick="if(confirm('Supprimer ce client ?')){Clients.supprimer('${c.id}');renderClientsTable();}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+        </td>
+      </tr>`;}).join('')}</tbody>`;
+}
+function filterClients(f,btn) {
+  document.querySelectorAll('#page-clients .chip').forEach(c=>c.classList.remove('active'));
+  btn.classList.add('active'); renderClientsTable(f);
+}
+function searchClients(q) {
+  const cl = Clients.tous().filter(c=>(c.prenom+' '+c.nom+c.email+c.tel).toLowerCase().includes(q.toLowerCase()));
+  const el = document.getElementById('clients-table');
+  if(!q){renderClientsTable();return;}
+  // Reuse the rendering but with filtered data
+  document.getElementById('clients-table').innerHTML=`<thead><tr><th>Client</th><th>Contact</th><th>Score</th><th>Statut</th><th>Actions</th></tr></thead><tbody>${cl.map(c=>{const s=Fmt.scoreStatut(c.score);return`<tr><td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar avatar-xs">${Fmt.initiales(c.prenom,c.nom)}</div><div><div style="font-weight:700;">${c.prenom} ${c.nom}</div></div></div></td><td style="font-size:12.5px;">${c.email}<br><span style="color:var(--t4);">${c.tel}</span></td><td><span style="font-family:'DM Mono',monospace;font-weight:700;color:${s.couleur};">${c.score}</span></td><td><span class="badge ${s.classe}">${s.label}</span></td><td class="row-actions"><button class="btn btn-outline btn-xs" onclick="openClientPanel('${c.id}')">Détails</button></td></tr>`;}).join('')}</tbody>`;
+}
+function addClient() {
+  const prenom = document.getElementById('nc-prenom').value.trim();
+  const nom    = document.getElementById('nc-nom').value.trim();
+  const email  = document.getElementById('nc-email').value.trim();
+  const tel    = document.getElementById('nc-tel').value.trim();
+  if (!prenom||!nom||!email||!tel) { Notif.show('Champs requis','Remplissez les champs obligatoires.','warning'); return; }
+  Clients.ajouter({ prenom, nom, email, tel, score: parseInt(document.getElementById('nc-score').value)||50, notes: document.getElementById('nc-notes').value });
+  Modal.close('modal-add-client'); renderClientsTable();
+  ['nc-prenom','nc-nom','nc-email','nc-tel','nc-notes'].forEach(id=>document.getElementById(id).value='');
+}
+
+function renderPaymentsTable() {
+  const pays = Store.getState().paiements;
+  document.getElementById('pay-pending').textContent = pays.filter(p=>p.statut==='en_attente').length;
+  document.getElementById('payments-table').innerHTML = `
+    <thead><tr><th>Commande</th><th>Client</th><th>Mode</th><th>Montant</th><th>Statut</th><th>Date</th><th>Actions</th></tr></thead>
+    <tbody>${pays.map(p=>`
+      <tr>
+        <td><span style="font-family:'DM Mono',monospace;font-size:12px;">${p.cmdId}</span></td>
+        <td style="font-weight:600;">${p.client}</td>
+        <td><span class="badge badge-neutre">${p.mode==='airtel'?'Airtel Money':'Livraison'}</span></td>
+        <td style="font-family:'Playfair Display',serif;font-weight:700;color:var(--or-d);">${Fmt.prix(p.montant)}</td>
+        <td><span class="badge ${p.statut==='valide'?'badge-vert':p.statut==='en_attente'?'badge-ambre':p.statut==='rembourse'?'badge-bleu':'badge-rouge'}">${p.statut==='valide'?'Validé':p.statut==='en_attente'?'En attente':p.statut==='rembourse'?'Remboursé':'Refusé'}</span></td>
+        <td style="color:var(--t4);">${Fmt.dateCourt(p.date)}</td>
+        <td class="row-actions">
+          ${p.statut==='en_attente'?`
+            <button class="btn btn-success btn-xs" onclick="validerPaiement('${p.id}')">Valider</button>
+            <button class="btn btn-danger btn-xs" onclick="refuserPaiement('${p.id}')">Refuser</button>
+          `:`<span style="font-size:12px;color:var(--t4);">—</span>`}
+        </td>
+      </tr>`).join('')}</tbody>`;
+}
+function validerPaiement(id) {
+  Store.setState(s=>({...s,paiements:s.paiements.map(p=>p.id===id?{...p,statut:'valide'}:p)}));
+  Notif.show('Paiement validé','Le client a été notifié.','success');
+  renderPaymentsTable();
+  document.getElementById('badge-payments').textContent = Store.getState().paiements.filter(p=>p.statut==='en_attente').length;
+}
+function refuserPaiement(id) {
+  Store.setState(s=>({...s,paiements:s.paiements.map(p=>p.id===id?{...p,statut:'refuse'}:p)}));
+  Notif.show('Paiement refusé','Le paiement a été marqué comme refusé.','error');
+  renderPaymentsTable();
+}
+
+function renderAnalytics() {
+  const stats = Commandes.stats();
+  const cs = Clients.stats();
+  const ps = Produits.stats();
+  document.getElementById('ana-ca').textContent    = Fmt.prix(stats.ca);
+  document.getElementById('ana-del').textContent   = stats.livrees;
+  document.getElementById('ana-score').textContent = cs.scoreMoyen + '/100';
+  document.getElementById('ana-prods').textContent = ps.total;
+  setTimeout(()=>{
+    const catData = [89,54,42,31,29,22,38,18];
+    const catLabels = ['Robes','Ensembles','Boubous','Jupes','Vestes','Cérém.','Access.','Hommes'];
+    Graphiques.barres(document.getElementById('cat-chart'), catData, catLabels);
+  }, 200);
+  const top = [...Produits.actifs()].sort((a,b)=>b.ventes-a.ventes).slice(0,5);
+  const maxV = top[0]?.ventes||1;
+  document.getElementById('top-products-list').innerHTML = top.map(p=>`
+    <div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+        <span style="font-size:13px;font-weight:700;">${p.nom.substring(0,28)}…</span>
+        <span style="font-family:'DM Mono',monospace;font-size:12px;color:var(--t4);">${p.ventes} ventes</span>
+      </div>
+      <div class="progress"><div class="progress-fill" style="width:${Math.round(p.ventes/maxV*100)}%;"></div></div>
+    </div>`).join('');
+}
+
+function addOrder() {
+  const cId = document.getElementById('no-client').value;
+  const pId = document.getElementById('no-product').value;
+  const total = parseFloat(document.getElementById('no-total').value);
+  if (!cId||!pId||!total) { Notif.show('Champs requis','','warning'); return; }
+  const client = Clients.parId(cId);
+  const prod   = Produits.parId(pId);
+  Commandes.ajouter({
+    clientId: cId, client: client.prenom+' '+client.nom,
+    produits: [{nom:prod.nom, qte:parseInt(document.getElementById('no-qte').value)||1, prix:prod.prixPromo||prod.prix}],
+    total, paiement: document.getElementById('no-paiement').value,
+    adresse: document.getElementById('no-adresse').value,
+    notes: document.getElementById('no-notes').value,
+  });
+  Modal.close('modal-add-order'); renderOrdersTable(); renderRecentOrders();
+}
+
+function populateSelects() {
+  const cs = document.getElementById('no-client');
+  const ps = document.getElementById('no-product');
+  if (cs) cs.innerHTML = Clients.tous().map(c=>`<option value="${c.id}">${c.prenom} ${c.nom}</option>`).join('');
+  if (ps) ps.innerHTML = Produits.actifs().map(p=>`<option value="${p.id}">${p.nom} — ${Fmt.prix(p.prixPromo||p.prix)}</option>`).join('');
+}
+function fillProdPrice(id) {
+  const p = Produits.parId(id);
+  if (p) document.getElementById('no-total').value = (p.prixPromo||p.prix).toFixed(2);
+}
+
+// ── Panneaux latéraux ──
+function openClientPanel(id) {
+  const c = Clients.parId(id); if (!c) return;
+  const s = Fmt.scoreStatut(c.score);
+  document.getElementById('client-panel-body').innerHTML = `
+    <div class="sp-section">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="avatar avatar-lg">${Fmt.initiales(c.prenom,c.nom)}</div>
+        <div><div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;">${c.prenom} ${c.nom}</div><span class="badge ${s.classe}">${s.label}</span></div>
+      </div>
+    </div>
+    <div class="sp-section">
+      <div class="sp-section-title">Coordonnées</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
+        <div><strong>Email</strong><br>${c.email}</div>
+        <div><strong>Téléphone</strong><br>${c.tel}</div>
+        <div><strong>Inscrit le</strong><br>${Fmt.date(c.dateInscription)}</div>
+        ${c.notes?`<div><strong>Notes internes</strong><br><span style="color:var(--t3);">${c.notes}</span></div>`:''}
+      </div>
+    </div>
+    <div class="sp-section">
+      <div class="sp-section-title">Score de Confiance</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px;">
+        <div style="font-size:2.5rem;font-weight:900;font-family:'DM Mono',monospace;color:${s.couleur};">${c.score}</div>
+        <div><div style="font-size:12px;color:var(--t3);">/100</div><span class="badge ${s.classe}">${s.label}</span></div>
+      </div>
+      <div class="progress"><div class="progress-fill" style="width:${c.score}%;background:${s.couleur};"></div></div>
+    </div>
+    <div class="sp-section">
+      <div class="sp-section-title">Statistiques</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:var(--bg2);border-radius:var(--r-sm);padding:12px;text-align:center;"><div style="font-family:'DM Mono',monospace;font-size:1.4rem;font-weight:700;color:var(--or-d);">${c.commandes}</div><div style="font-size:11px;color:var(--t4);">Commandes</div></div>
+        <div style="background:var(--bg2);border-radius:var(--r-sm);padding:12px;text-align:center;"><div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--vert-d);">${c.depense.toFixed(0)}</div><div style="font-size:11px;color:var(--t4);">USD dépensés</div></div>
+      </div>
+    </div>
+    ${c.signalements.length?`<div class="sp-section"><div class="sp-section-title">Signalements (${c.signalements.length})</div>${c.signalements.map(sg=>`<div style="padding:8px 12px;background:var(--rouge-pale);border-radius:var(--r-sm);margin-bottom:6px;border-left:3px solid var(--rouge);"><div style="font-weight:700;color:var(--rouge);font-size:12.5px;">${sg.code}</div><div style="font-size:11.5px;color:var(--t4);">${Fmt.dateCourt(sg.date)} · ${sg.impact>0?'+':''}${sg.impact} pts</div></div>`).join('')}</div>`:''}
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.08em;color:var(--t5);margin-bottom:4px;">Signaler</div>
+      <button class="btn btn-success btn-sm btn-full" onclick="Clients.signaler('${c.id}','CLIENT SÉRIEUX',+10);openClientPanel('${c.id}');renderClientsTable()">+10 pts — Client sérieux</button>
+      <button class="btn btn-danger btn-sm btn-full" onclick="Clients.signaler('${c.id}','ANNULE COMMANDES',-8);openClientPanel('${c.id}');renderClientsTable()">-8 pts — Annule commandes</button>
+      ${c.statut==='bloque'
+        ?`<button class="btn btn-success btn-sm btn-full" onclick="Clients.debloquer('${c.id}');document.getElementById('client-panel').classList.remove('open');renderClientsTable()">Débloquer ce client</button>`
+        :`<button class="btn btn-danger btn-sm btn-full" onclick="Clients.bloquer('${c.id}');document.getElementById('client-panel').classList.remove('open');renderClientsTable()">Bloquer ce client</button>`}
+      <a href="https://wa.me/${c.tel.replace(/[\s+]/g,'')}" class="btn btn-wa btn-sm btn-full" target="_blank">Contacter sur WhatsApp</a>
+    </div>`;
+  document.getElementById('client-panel').classList.add('open');
+}
+
+function openOrderPanel(id) {
+  const c = Commandes.parId(id); if (!c) return;
+  document.getElementById('order-panel-body').innerHTML = `
+    <div class="sp-section">
+      <div class="sp-section-title">Informations commande</div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;">
+        <div><strong>Référence</strong> <span style="font-family:'DM Mono',monospace;">${c.ref}</span></div>
+        <div><strong>Client</strong> ${c.client}</div>
+        <div><strong>Date</strong> ${Fmt.date(c.date)}</div>
+        <div><strong>Adresse</strong> ${c.adresse}</div>
+        ${c.notes?`<div><strong>Notes</strong> <span style="color:var(--t3);">${c.notes}</span></div>`:''}
+      </div>
+    </div>
+    <div class="sp-section">
+      <div class="sp-section-title">Produits commandés</div>
+      ${c.produits.map(p=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--b2);font-size:13.5px;"><span>${p.nom} (x${p.qte})</span><span style="font-weight:700;color:var(--or-d);">${Fmt.prix(p.prix*p.qte)}</span></div>`).join('')}
+      <div style="display:flex;justify-content:space-between;padding:12px 0;font-weight:800;"><span>TOTAL</span><span style="color:var(--or-d);font-family:'Playfair Display',serif;font-size:1.1rem;">${Fmt.prix(c.total)}</span></div>
+    </div>
+    <div class="sp-section">
+      <div class="sp-section-title">Statut actuel</div>
+      <span class="badge ${Fmt.statutClass(c.statut)}" style="margin-bottom:14px;display:inline-flex;">${Fmt.statutLabel(c.statut)}</span>
+      <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.08em;color:var(--t5);margin:10px 0 8px;">Changer le statut</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        ${['confirmee','en_preparation','en_livraison','livree','annulee'].map(s=>`
+          <button class="btn btn-outline btn-sm" onclick="Commandes.modifierStatut('${c.id}','${s}');openOrderPanel('${c.id}');renderOrdersTable();renderRecentOrders();">${Fmt.statutLabel(s)}</button>`).join('')}
+      </div>
+    </div>`;
+  document.getElementById('order-panel').classList.add('open');
+}
+
+// ── Annonces / Pub ──
+function renderAds() {
+  const ads = Config.get().annonces;
+  document.getElementById('ads-list').innerHTML = ads.length
+    ? ads.map(a=>`
+      <div class="annonce-card">
+        <div class="annonce-ico">${a.emoji||'📢'}</div>
+        <div style="flex:1;">
+          <div style="font-weight:700;font-size:14px;">${a.titre}</div>
+          <div style="font-size:12.5px;color:var(--t3);">${a.sous}</div>
+          <span class="badge badge-or" style="margin-top:6px;display:inline-flex;">${a.badge}</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <label class="toggle-wrap">
+            <input type="checkbox" ${a.actif?'checked':''} onchange="Config.modifierAnnonce('${a.id}',{actif:this.checked});renderAds()">
+            <div class="toggle-track"><div class="toggle-thumb"></div></div>
+          </label>
+          <button class="btn btn-danger btn-xs" onclick="Config.supprimerAnnonce('${a.id}');renderAds()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+          </button>
+        </div>
+      </div>`)
+    .join('')
+    : '<div style="text-align:center;padding:40px;color:var(--t4);">Aucune annonce créée</div>';
+}
+function addAd() {
+  const titre = document.getElementById('na-titre').value.trim();
+  if (!titre) { Notif.show('Champs requis','','warning'); return; }
+  Config.ajouterAnnonce({ titre, sous:document.getElementById('na-sous').value, badge:document.getElementById('na-badge').value||'Info', emoji:document.getElementById('na-emoji').value||'📢' });
+  Modal.close('modal-add-ad'); renderAds();
+  ['na-titre','na-sous','na-badge','na-emoji'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ── Témoignages ──
+function renderTestis() {
+  const ts = Config.get().temoignages;
+  document.getElementById('testis-list').innerHTML = ts.length
+    ? ts.map(t=>`
+      <div class="testi-admin-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar avatar-xs">${t.nom.split(' ').map(x=>x[0]).join('').substring(0,2)}</div>
+            <div><div style="font-weight:700;font-size:13.5px;">${t.nom}</div><div style="font-size:12px;color:var(--t4);">${t.ville}</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="color:var(--or);">${'★'.repeat(t.note)}</span>
+            <label class="toggle-wrap">
+              <input type="checkbox" ${t.actif?'checked':''} onchange="Store.setState(s=>({...s,config:{...s.config,temoignages:s.config.temoignages.map(x=>x.id==='${t.id}'?{...x,actif:this.checked}:x)}}));renderTestis()">
+              <div class="toggle-track"><div class="toggle-thumb"></div></div>
+            </label>
+            <button class="btn btn-danger btn-xs" onclick="Config.supprimerTemoignage('${t.id}');renderTestis()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+          </div>
+        </div>
+        <p style="font-family:'Playfair Display',serif;font-size:13.5px;font-style:italic;color:var(--t2);">"${t.texte}"</p>
+      </div>`)
+    .join('')
+    : '<div style="text-align:center;padding:40px;color:var(--t4);">Aucun témoignage</div>';
+}
+function addTesti() {
+  const nom = document.getElementById('nt-nom').value.trim();
+  const texte = document.getElementById('nt-texte').value.trim();
+  if (!nom||!texte) { Notif.show('Champs requis','','warning'); return; }
+  Config.ajouterTemoignage({ nom, ville:document.getElementById('nt-ville').value||'Kinshasa', note:parseInt(document.getElementById('nt-note').value), texte });
+  Modal.close('modal-add-testi'); renderTestis();
+  ['nt-nom','nt-ville','nt-texte'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ── CMS Homepage ──
+function loadCmsFields() {
+  const cfg = Config.get();
+  document.getElementById('cms-t1').value  = cfg.heroTitre  || 'La mode africaine';
+  document.getElementById('cms-t2').value  = cfg.heroTitre2 || 'dans toute sa';
+  document.getElementById('cms-em').value  = cfg.heroTitreEm|| 'splendeur';
+  document.getElementById('cms-sub').value = cfg.heroSous   || '';
+  document.getElementById('cms-cta1').value= cfg.heroCta1   || 'Explorer la boutique';
+  document.getElementById('cms-cta2').value= cfg.heroCta2   || 'Nos catégories';
+  document.getElementById('cms-banner-active').checked = !!cfg.banniereActive;
+  document.getElementById('cms-banner-title').value = cfg.banniereTitre || '';
+  document.getElementById('cms-banner-sub').value   = cfg.banniereSous  || '';
+  if (cfg.banniereFinDate) {
+    const d = new Date(cfg.banniereFinDate);
+    document.getElementById('cms-banner-date').value = d.toISOString().slice(0,16);
+  }
+}
+function saveCmsHero() {
+  Config.set({ heroTitre:document.getElementById('cms-t1').value, heroTitre2:document.getElementById('cms-t2').value, heroTitreEm:document.getElementById('cms-em').value, heroSous:document.getElementById('cms-sub').value, heroCta1:document.getElementById('cms-cta1').value, heroCta2:document.getElementById('cms-cta2').value });
+}
+function saveCmsBanner() {
+  const dateVal = document.getElementById('cms-banner-date').value;
+  Config.set({ banniereActive:document.getElementById('cms-banner-active').checked, banniereTitre:document.getElementById('cms-banner-title').value, banniereSous:document.getElementById('cms-banner-sub').value, banniereFinDate:dateVal?new Date(dateVal).toISOString():Config.get().banniereFinDate });
+}
+
+// ── Alertes ──
+function renderAlerts() {
+  const alertes = [
+    { type:'red',  icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', titre:'Client bloqué tente de commander', msg:'Patrick Kalala (score:15) a tenté une commande. Bloqué automatiquement.', heure:'Il y a 12 min', badge:'CRITIQUE' },
+    { type:'amber',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>', titre:'Stock faible — Boubou Grand Occasion', msg:'PRD-003 — 5 unités restantes. Réapprovisionnement recommandé.', heure:'Il y a 1h', badge:'STOCK' },
+    { type:'amber',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>', titre:'Paiement Airtel Money à valider', msg:'CMD-004 — Cédric Tshimba (95.00 USD) attend validation.', heure:'Il y a 2h', badge:'PAIEMENT' },
+    { type:'red',  icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>', titre:'Rupture de stock — Jupe Bogolan', msg:'PRD-004 — 0 unités disponibles.', heure:'Il y a 3h', badge:'RUPTURE' },
+    { type:'green',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>', titre:'Nouveau client VIP', msg:'Cédric Tshimba a atteint le score 88/100. Statut VIP accordé.', heure:'Hier', badge:'VIP' },
+  ];
+  document.getElementById('alerts-list').innerHTML = alertes.map(a=>`
+    <div class="alert-item alert-${a.type}">
+      <div class="alert-icon" style="background:var(--${a.type==='red'?'rouge':a.type==='amber'?'ambre':'vert'}-pale);color:var(--${a.type==='red'?'rouge':a.type==='amber'?'ambre':'vert-d'});">${a.icon}</div>
+      <div class="alert-body"><div class="alert-title">${a.titre}</div><div class="alert-msg">${a.msg}</div></div>
+      <div style="text-align:right;flex-shrink:0;"><div class="alert-time">${a.heure}</div><span class="badge ${a.type==='red'?'badge-rouge':a.type==='amber'?'badge-ambre':'badge-vert'}" style="margin-top:6px;display:inline-flex;">${a.badge}</span></div>
+    </div>`).join('');
+}
+
+// ── Logs ──
+function renderLogs() {
+  const logs = [
+    {color:'var(--vert)',  type:'CONNEXION',  msg:'Germain Bunani (Super Admin) · IP: 41.78.X.X', h:'14:23:05'},
+    {color:'var(--bleu)',  type:'COMMANDE',   msg:'Nouvelle commande CMD-0004 — Cédric Tshimba (95.00 USD)', h:'14:20:12'},
+    {color:'var(--rouge)', type:'BLOCAGE',    msg:'Tentative bloquée: Patrick Kalala (score:15)', h:'12:45:33'},
+    {color:'var(--ambre)', type:'STOCK',      msg:'Alerte stock faible: PRD-003 (5 unités restantes)', h:'11:30:00'},
+    {color:'var(--or)',    type:'PRODUIT',    msg:'Produit PRD-001 modifié · Nouveau prix: 28.00 USD', h:'09:15:22'},
+    {color:'var(--vert)',  type:'PAIEMENT',   msg:'Paiement PAY-003 validé · Marie Kabongo (28.00 USD)', h:'08:44:10'},
+  ];
+  document.getElementById('logs-list').innerHTML = logs.map(l=>`
+    <div class="log-line" style="border-color:${l.color};">
+      <span style="color:var(--t5);">2025-01-16 ${l.h}</span> — <span style="color:${l.color};font-weight:700;">${l.type}</span> — ${l.msg}
+    </div>`).join('');
+}
+
+// ── Admins ──
+function renderAdmins() {
+  document.getElementById('admins-table-body').innerHTML = `
+    <tr>
+      <td><div style="display:flex;align-items:center;gap:10px;"><div class="avatar avatar-xs">GB</div><div style="font-weight:700;">Germain Bunani</div></div></td>
+      <td style="color:var(--t3);">mugishobunani@gmail.com</td>
+      <td><span class="badge badge-or">Super Admin</span></td>
+      <td><span class="badge badge-vert">Actif</span></td>
+      <td><span style="font-size:12px;color:var(--t4);">Vous</span></td>
+    </tr>`;
+}
+
+// ── Config ──
+function loadConfigFields() {
+  const cfg = Config.get();
+  document.getElementById('cfg-name').value   = cfg.nomBoutique || '';
+  document.getElementById('cfg-slogan').value = cfg.slogan      || '';
+  document.getElementById('cfg-airtel').value = cfg.airtelNumero|| '';
+  document.getElementById('cfg-wa').value     = cfg.whatsappSupport|| '';
+  document.getElementById('cfg-email').value  = cfg.email       || '';
+  document.getElementById('cfg-ville').value  = cfg.ville       || '';
+  document.getElementById('cfg-frais').value  = cfg.fraisLivraison|| 3;
+  document.getElementById('cfg-score-min').value = cfg.scoreMinCommande||25;
+  document.getElementById('cfg-score-sus').value = cfg.scoreSuspect||50;
+  document.getElementById('cfg-score-vip').value = cfg.scoreVip  ||80;
+  document.getElementById('val-min').textContent = cfg.scoreMinCommande||25;
+  document.getElementById('val-sus').textContent = cfg.scoreSuspect||50;
+  document.getElementById('val-vip').textContent = cfg.scoreVip  ||80;
+  document.getElementById('cfg-soldes').checked  = !!cfg.soldesActives;
+}
+function saveConfig() {
+  Config.set({
+    nomBoutique:      document.getElementById('cfg-name').value,
+    slogan:           document.getElementById('cfg-slogan').value,
+    airtelNumero:     document.getElementById('cfg-airtel').value,
+    whatsappSupport:  document.getElementById('cfg-wa').value,
+    email:            document.getElementById('cfg-email').value,
+    ville:            document.getElementById('cfg-ville').value,
+    fraisLivraison:   parseFloat(document.getElementById('cfg-frais').value)||3,
+    scoreMinCommande: parseInt(document.getElementById('cfg-score-min').value)||25,
+    scoreSuspect:     parseInt(document.getElementById('cfg-score-sus').value)||50,
+    scoreVip:         parseInt(document.getElementById('cfg-score-vip').value)||80,
+    soldesActives:    document.getElementById('cfg-soldes').checked,
+  });
+  document.getElementById('topbar-airtel').textContent = document.getElementById('cfg-airtel').value;
+}
+</script>
+</body>
+</html>

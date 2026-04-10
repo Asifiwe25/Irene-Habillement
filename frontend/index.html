@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Irene Habillement — Mode Premium · Kinshasa · RDC</title>
+<meta name="description" content="La première marketplace mode premium de République Démocratique du Congo.">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="css/design-system.css">
+<style>
+/* ── Styles spécifiques homepage ── */
+.filters-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:28px;}
+.filter-chips{display:flex;gap:8px;flex-wrap:wrap;}
+.sort-select{padding:7px 14px;border:1.5px solid var(--b0);border-radius:var(--r-sm);font-size:12.5px;font-weight:700;font-family:var(--font-c);background:var(--bg-card);color:var(--t2);cursor:pointer;outline:none;text-transform:uppercase;letter-spacing:0.04em;}
+.sort-select:focus{border-color:var(--or);}
+.empty-state{text-align:center;padding:60px 20px;color:var(--t4);}
+.empty-icon{width:64px;height:64px;border-radius:var(--r-lg);background:var(--bg2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.empty-icon svg{width:28px;height:28px;}
+.search-modal-body{padding:8px 0;}
+.search-results{margin-top:12px;}
+.search-result-item{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--r-sm);cursor:pointer;transition:var(--tr);}
+.search-result-item:hover{background:var(--bg2);}
+.sri-img{width:44px;height:44px;border-radius:var(--r-sm);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.sri-name{font-size:13.5px;font-weight:700;color:var(--t1);}
+.sri-price{font-size:12px;color:var(--t4);}
+.panier-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--b2);}
+.panier-item:last-child{border-bottom:none;}
+.pi-img{width:46px;height:46px;border-radius:var(--r-sm);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.pi-info{flex:1;}
+.pi-name{font-size:13px;font-weight:700;color:var(--t1);margin-bottom:2px;}
+.pi-sub{font-size:12px;color:var(--t4);}
+.pi-rm{background:var(--rouge-pale);border:none;color:var(--rouge);border-radius:var(--r-sm);padding:4px 10px;cursor:pointer;font-size:12px;}
+.prod-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+.pd-img{border-radius:var(--r-lg);background:var(--bg2);height:300px;display:flex;align-items:center;justify-content:center;font-size:110px;position:relative;overflow:hidden;}
+.pd-img-bg{position:absolute;inset:0;background:linear-gradient(160deg,var(--bg1),var(--bg3));}
+.pd-img-ico{position:relative;z-index:1;}
+.size-btn{padding:6px 14px;border:1.5px solid var(--b0);border-radius:var(--r-sm);font-size:12px;font-weight:700;cursor:pointer;transition:var(--tr);background:var(--bg0);font-family:var(--font-c);}
+.size-btn:hover,.size-btn.sel{border-color:var(--or);background:var(--or-pale);color:var(--or-d);}
+.pub-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--r-full);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:0.08em;background:var(--or);color:white;margin-bottom:10px;}
+/* Annonces contrôlées */
+.pub-card-img-wrap{height:200px;display:flex;align-items:center;justify-content:center;font-size:70px;background:linear-gradient(135deg,var(--bg3),var(--bg2));position:relative;}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- SPLASH -->
+<div style="position:fixed;inset:0;z-index:99999;background:var(--bg0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;" id="splash">
+  <div style="display:flex;align-items:center;gap:14px;">
+    <img src="assets/logo.svg" width="54" height="54" alt="Logo">
+    <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--t0);" id="splash-name">Irene Habillement</div>
+  </div>
+  <div style="font-size:12px;color:var(--t4);letter-spacing:0.16em;text-transform:uppercase;" id="splash-slogan">Mode Premium · Kinshasa</div>
+  <div style="width:200px;height:2px;background:var(--bg3);border-radius:var(--r-full);overflow:hidden;">
+    <div style="height:100%;background:linear-gradient(90deg,var(--or-d),var(--or));animation:progressW 1.9s ease-in-out forwards;border-radius:var(--r-full);"></div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="assets/logo.svg" class="logo-svg" alt="Logo Irene Habillement">
+    <span id="nav-brand">Irene Habillement</span>
+  </a>
+  <div class="nav-links">
+    <a href="#boutique"    class="nav-link">Boutique</a>
+    <a href="#categories"  class="nav-link">Catégories</a>
+    <a href="#promotions"  class="nav-link">Promotions</a>
+    <a href="#annonces"    class="nav-link">Collections</a>
+    <a href="#confiance"   class="nav-link">Notre histoire</a>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" title="Rechercher" onclick="Modal.open('modal-search')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="Favoris" onclick="afficherFavoris()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="Panier" onclick="Modal.open('modal-cart')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="cart-badge" style="display:none;">0</span>
+    </button>
+    <div class="nav-user" id="nav-user-zone"></div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="accueil">
+  <div class="hero-inner">
+    <div>
+      <div class="section-label fu" id="hero-label">Kinshasa · République Démocratique du Congo</div>
+      <h1 class="hero-title fu d1">
+        <span id="hero-t1">La mode africaine</span><br>
+        <span id="hero-t2">dans toute sa</span><br>
+        <em id="hero-em">splendeur</em>
+      </h1>
+      <p class="hero-sub fu d2" id="hero-sub">Découvrez notre collection exclusive de tenues Wax, Bogolan et Ankara. Des créations artisanales à prix justes, livrées directement chez vous à Kinshasa.</p>
+      <div class="hero-cta fu d3">
+        <a href="#boutique" class="btn btn-or btn-lg" id="hero-cta1">Explorer la boutique</a>
+        <a href="#categories" class="btn btn-outline btn-lg" id="hero-cta2">Nos catégories</a>
+      </div>
+      <div class="hero-stats fu d4">
+        <div><div class="hs-nb" id="stat-produits">0</div><div class="hs-label">Produits</div></div>
+        <div><div class="hs-nb" id="stat-clients">0</div><div class="hs-label">Clientes</div></div>
+        <div><div class="hs-nb" id="stat-livraisons">0</div><div class="hs-label">Livraisons</div></div>
+      </div>
+    </div>
+    <div class="hero-visual fr d2">
+      <div class="hero-showcase">
+        <div class="prod-img-bg"></div>
+        <span id="hero-emoji" style="position:relative;z-index:1;font-size:130px;transition:opacity 0.4s;">👗</span>
+      </div>
+      <div class="floating-card fc1" style="display:flex;align-items:center;gap:7px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--or)" stroke="none"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        4.9 &middot; Meilleure vente
+      </div>
+      <div class="floating-card fc2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--t2)" stroke-width="2" style="flex-shrink:0;"><rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        &nbsp;Livraison 24h · Kinshasa
+      </div>
+      <div class="floating-card fc3">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--t2)" stroke-width="2" style="flex-shrink:0;"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        &nbsp;Paiement Airtel Money
+      </div>
+      <div class="floating-card fc4">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--vert-d)" stroke-width="2.5" style="flex-shrink:0;"><polyline points="20,6 9,17 4,12"/></svg>
+        &nbsp;312 clientes actives
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">Robes Wax Exclusives</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Livraison rapide Kinshasa</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Airtel Money accepté</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Nouvelles collections chaque semaine</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Qualité certifiée · Satisfaction garantie</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Paiement sécurisé à la livraison</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Mode africaine authentique</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Robes Wax Exclusives</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Livraison rapide Kinshasa</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Airtel Money accepté</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Nouvelles collections chaque semaine</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Qualité certifiée · Satisfaction garantie</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Paiement sécurisé à la livraison</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Mode africaine authentique</span><span class="ticker-dot"></span>
+  </div>
+</div>
+
+<!-- ══ CATÉGORIES ══ -->
+<div class="section-bg-alt" id="categories">
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-header fu">
+        <div class="section-label">Nos collections</div>
+        <h2 class="section-title">Explorez nos <em>catégories</em></h2>
+        <p class="section-sub">De la robe de cérémonie au prêt-à-porter quotidien, trouvez votre style africain</p>
+      </div>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BOUTIQUE / PRODUITS ══ -->
+<div id="boutique">
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-header fu">
+        <div class="section-label">Collection en cours</div>
+        <h2 class="section-title">Nos produits <em>phares</em></h2>
+        <p class="section-sub">Pièces artisanales authentiques, fabriquées par des créateurs congolais</p>
+      </div>
+      <div class="filters-bar">
+        <div class="filter-chips" id="filter-chips">
+          <button class="chip active" onclick="filtrerProds('tous',this)">Tout voir</button>
+          <button class="chip" onclick="filtrerProds('nouveau',this)">Nouveautés</button>
+          <button class="chip" onclick="filtrerProds('promo',this)">Promotions</button>
+          <button class="chip" onclick="filtrerProds('populaire',this)">Populaires</button>
+          <button class="chip" onclick="filtrerProds('limite',this)">Limités</button>
+        </div>
+        <select class="sort-select" onchange="trierProds(this.value)">
+          <option value="">Trier par</option>
+          <option value="prix-asc">Prix croissant</option>
+          <option value="prix-desc">Prix décroissant</option>
+          <option value="note">Meilleures notes</option>
+          <option value="ventes">Plus vendus</option>
+        </select>
+      </div>
+      <div class="prod-grid" id="prod-grid"></div>
+      <div style="text-align:center;margin-top:44px;">
+        <button class="btn btn-outline btn-lg" onclick="Notif.show('Boutique complète','Toute la boutique arrive très bientôt !','info')">Voir tous les produits</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BANNIÈRE PROMO ══ (contrôlée par dashboard) -->
+<div id="promo-section"></div>
+
+<!-- ══ ANNONCES / PUB ══ (contrôlées par dashboard) -->
+<div class="pub-section" id="annonces">
+  <div class="pub-inner">
+    <div class="section-header fu" style="text-align:center;margin-bottom:40px;">
+      <div class="section-label" style="justify-content:center;color:var(--or-l);">Collections exclusives</div>
+      <h2 class="section-title" style="color:white;">Nos <em>dernières</em> arrivées</h2>
+    </div>
+    <div class="pub-grid" id="pub-grid"></div>
+  </div>
+</div>
+
+<!-- ══ CONFIANCE ══ -->
+<div id="confiance">
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-header fu">
+        <div class="section-label">Pourquoi nous choisir</div>
+        <h2 class="section-title">Votre <em>confiance</em>, notre priorité</h2>
+      </div>
+      <div class="trust-grid">
+        <div class="trust-card fu d1">
+          <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div class="trust-title">Paiement 100% sécurisé</div>
+          <p class="trust-text">Airtel Money protégé, paiement à la livraison disponible. Votre argent est en sécurité jusqu'à réception.</p>
+        </div>
+        <div class="trust-card fu d2">
+          <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div class="trust-title">Livraison express Kinshasa</div>
+          <p class="trust-text">Livraison dans les 24 à 48h dans tous les quartiers de Kinshasa. Suivi de votre commande en temps réel.</p>
+        </div>
+        <div class="trust-card fu d3">
+          <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20,6 9,17 4,12"/></svg></div>
+          <div class="trust-title">Qualité garantie</div>
+          <p class="trust-text">Chaque pièce est vérifiée avant expédition. Tissus authentiques, coutures solides, finitions soignées.</p>
+        </div>
+        <div class="trust-card fu d4">
+          <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="trust-title">Support WhatsApp 7j/7</div>
+          <p class="trust-text">Nos conseillers répondent sur WhatsApp de 7h à 21h, 7 jours sur 7. Rapide, humain et efficace.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAIEMENT ══ -->
+<div class="section-bg-alt">
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-header fu">
+        <div class="section-label">Paiement simple</div>
+        <h2 class="section-title">Payez <em>facilement</em></h2>
+        <p class="section-sub">Numéro Airtel Money : <strong style="color:var(--or-d);font-family:var(--font-m);" id="airtel-display">+243 991 276 769</strong></p>
+      </div>
+      <div class="carte fu">
+        <div style="display:flex;flex-wrap:wrap;gap:0;" id="paiement-steps">
+          <div style="flex:1;text-align:center;padding:22px 16px;position:relative;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--or-d),var(--or));color:white;font-weight:900;font-family:var(--font-m);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:14px;">1</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--t1);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Commandez</div>
+            <div style="font-size:12.5px;color:var(--t3);">Choisissez et passez commande</div>
+            <div style="position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--t5);">›</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:22px 16px;position:relative;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--or-d),var(--or));color:white;font-weight:900;font-family:var(--font-m);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:14px;">2</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--t1);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Payez</div>
+            <div style="font-size:12.5px;color:var(--t3);">Envoyez sur Airtel Money</div>
+            <div style="position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--t5);">›</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:22px 16px;position:relative;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--or-d),var(--or));color:white;font-weight:900;font-family:var(--font-m);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:14px;">3</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--t1);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Confirmez</div>
+            <div style="font-size:12.5px;color:var(--t3);">Envoyez la preuve sur WhatsApp</div>
+            <div style="position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--t5);">›</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:22px 16px;position:relative;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--or-d),var(--or));color:white;font-weight:900;font-family:var(--font-m);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:14px;">4</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--t1);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Validation</div>
+            <div style="font-size:12.5px;color:var(--t3);">Validé sous 2h par notre équipe</div>
+            <div style="position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--t5);">›</div>
+          </div>
+          <div style="flex:1;text-align:center;padding:22px 16px;">
+            <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--or-d),var(--or));color:white;font-weight:900;font-family:var(--font-m);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:14px;">5</div>
+            <div style="font-size:13.5px;font-weight:800;color:var(--t1);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;">Livraison</div>
+            <div style="font-size:12.5px;color:var(--t3);">Reçu en 24-48h à Kinshasa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TÉMOIGNAGES ══ (contrôlés par dashboard) -->
+<div id="testi-section">
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-header fu">
+        <div class="section-label">Ce qu'elles disent</div>
+        <h2 class="section-title">Nos <em>clientes</em> témoignent</h2>
+      </div>
+      <div class="testi-grid" id="testi-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ NEWSLETTER ══ -->
+<div class="nl-section">
+  <div class="section-inner">
+    <div class="section-label fu" style="justify-content:center;">Restez informée</div>
+    <h2 class="section-title fu d1">Avant-premières <em>exclusives</em></h2>
+    <p style="font-size:15px;color:var(--t2);margin-top:10px;" class="fu d2">Recevez nos nouvelles collections sur WhatsApp avant tout le monde</p>
+    <div class="nl-form fu d3">
+      <input type="tel" class="input" placeholder="+243 XXX XXX XXX — Votre WhatsApp" id="nl-input">
+      <button class="btn btn-or" onclick="sInscrireNL()">S'inscrire</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+          <img src="assets/logo.svg" width="36" height="36" alt="Logo">
+          <span style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:800;color:white;" id="footer-brand">Irene Habillement</span>
+        </div>
+        <p style="font-size:13.5px;color:var(--t4);line-height:1.75;max-width:280px;" id="footer-desc">La première marketplace mode premium de République Démocratique du Congo. Qualité artisanale, prix justes, livraison rapide.</p>
+        <a href="#" class="btn btn-wa btn-sm" style="margin-top:18px;display:inline-flex;" id="footer-wa">WhatsApp</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Boutique</div>
+        <a href="#boutique" class="footer-link">Toutes les robes</a>
+        <a href="#boutique" class="footer-link">Ensembles</a>
+        <a href="#boutique" class="footer-link">Cérémonie</a>
+        <a href="#promotions" class="footer-link">Promotions</a>
+        <a href="#boutique" class="footer-link">Nouveautés</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Aide</div>
+        <a href="#" class="footer-link">Comment commander</a>
+        <a href="#" class="footer-link">Paiement Airtel Money</a>
+        <a href="#" class="footer-link">Livraison &amp; délais</a>
+        <a href="#" class="footer-link">Retours &amp; échanges</a>
+        <a href="#" class="footer-link">Guide des tailles</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <a class="footer-link" id="footer-airtel" href="#">+243 991 276 769</a>
+        <a class="footer-link" id="footer-email" href="#">mugishobunani@gmail.com</a>
+        <div class="footer-link" id="footer-ville">Kinshasa, RDC</div>
+        <div class="footer-link" style="margin-top:10px;opacity:0.55;">Lun–Sam : 8h – 20h</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span id="footer-copy">© 2025 Irene Habillement — Tous droits réservés</span>
+      <span style="opacity:0.4;">Fait avec soin à Kinshasa, RDC</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FAB WhatsApp -->
+<a class="fab-wa" id="fab-wa" href="#" target="_blank" title="Contact WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+</a>
+
+<!-- ══ MODALS ══ -->
+
+<!-- Recherche -->
+<div class="modal-overlay" id="modal-search" style="display:none;">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Rechercher un produit</h2>
+      <button class="modal-close" onclick="Modal.close('modal-search')">&#215;</button>
+    </div>
+    <div class="input-wrap">
+      <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></span>
+      <input class="input" type="text" placeholder="Rechercher robes, ensembles, boubous…" oninput="rechercherProds(this.value)" autofocus>
+    </div>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</div>
+
+<!-- Panier -->
+<div class="modal-overlay" id="modal-cart" style="display:none;">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Mon Panier</h2>
+      <button class="modal-close" onclick="Modal.close('modal-cart')">&#215;</button>
+    </div>
+    <div id="cart-content"></div>
+    <div class="modal-footer" id="cart-footer" style="display:none;">
+      <div>
+        <div style="font-size:11.5px;color:var(--t4);text-transform:uppercase;letter-spacing:0.06em;font-weight:700;">Total estimé</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800;color:var(--or-d);" id="cart-total">0.00 USD</div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-ghost btn-sm" onclick="Panier.vider();renderCart()">Vider</button>
+        <button class="btn btn-or" onclick="passerCommande()">Commander</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Détail produit -->
+<div class="modal-overlay" id="modal-product" style="display:none;">
+  <div class="modal modal-lg" id="modal-product-content"></div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+// ══ PAGE ACCUEIL — SCRIPTS ══
+
+const CATS = [
+  { slug:'robes',      nom:'Robes',       ico:'👗', nb:24 },
+  { slug:'ensembles',  nom:'Ensembles',   ico:'👔', nb:18 },
+  { slug:'boubous',    nom:'Boubous',     ico:'🥻', nb:15 },
+  { slug:'vestes',     nom:'Vestes',      ico:'🧥', nb:12 },
+  { slug:'jupes',      nom:'Jupes',       ico:'🩱', nb:20 },
+  { slug:'hommes',     nom:'Hommes',      ico:'👕', nb:16 },
+  { slug:'accessoires',nom:'Accessoires', ico:'🧣', nb:32 },
+  { slug:'ceremonie',  nom:'Cérémonie',   ico:'👘', nb:9  },
+];
+
+// Applique la config du dashboard sur la homepage
+function appliquerConfig() {
+  const cfg = Config.get();
+  // Textes
+  document.getElementById('page-title').textContent    = cfg.nomBoutique + ' — Mode Premium · Kinshasa · RDC';
+  document.getElementById('nav-brand').textContent     = cfg.nomBoutique;
+  document.getElementById('footer-brand').textContent  = cfg.nomBoutique;
+  document.getElementById('splash-name').textContent   = cfg.nomBoutique;
+  document.getElementById('splash-slogan').textContent = cfg.slogan || 'Mode Premium · Kinshasa';
+  document.getElementById('hero-em').textContent       = cfg.heroTitreEm || 'splendeur';
+  if (cfg.heroSous) document.getElementById('hero-sub').textContent = cfg.heroSous;
+  if (cfg.heroCta1) document.getElementById('hero-cta1').textContent = cfg.heroCta1;
+  if (cfg.heroCta2) document.getElementById('hero-cta2').textContent = cfg.heroCta2;
+  // Footer
+  const airtel = cfg.airtelNumero || '+243 991 276 769';
+  document.getElementById('airtel-display').textContent = airtel;
+  document.getElementById('footer-airtel').textContent  = airtel;
+  document.getElementById('footer-airtel').href         = 'tel:' + airtel.replace(/\s/g,'');
+  document.getElementById('footer-email').textContent   = cfg.email || '';
+  document.getElementById('footer-email').href          = 'mailto:' + (cfg.email||'');
+  document.getElementById('footer-ville').textContent   = cfg.ville || 'Kinshasa, RDC';
+  document.getElementById('footer-copy').textContent    = '© 2025 ' + cfg.nomBoutique + ' — Tous droits réservés';
+  // WhatsApp
+  const waNum = (cfg.whatsappSupport || '+243991276769').replace(/\s/g,'');
+  document.getElementById('fab-wa').href   = 'https://wa.me/' + waNum.replace('+','') + '?text=Bonjour,%20je%20voudrais%20commander%20!';
+  document.getElementById('footer-wa').href = 'https://wa.me/' + waNum.replace('+','');
+}
+
+// Rendre navigation utilisateur
+function renderNavUser() {
+  const zone = document.getElementById('nav-user-zone');
+  const u = Auth.get();
+  if (u) {
+    zone.innerHTML = `
+      <button class="nav-icon-btn" onclick="toggleUserMenu()" style="font-family:'Playfair Display',serif;font-size:12px;font-weight:800;min-width:38px;">${u.initiales}</button>
+      <div class="user-menu" id="user-menu">
+        <div style="padding:10px 14px;border-bottom:1px solid var(--b2);margin-bottom:5px;">
+          <div style="font-weight:800;font-size:13.5px;">${u.prenom} ${u.nom}</div>
+          <div style="font-size:11.5px;color:var(--t4);">${u.email}</div>
+        </div>
+        ${Auth.estAdmin() ? `<button class="user-menu-item" onclick="window.location.href='pages/dashboard.html'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard Admin</button>` : ''}
+        <button class="user-menu-item" onclick="Notif.show('Profil','Disponible en V2','info')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Mon profil</button>
+        <button class="user-menu-item" onclick="Notif.show('Commandes','Historique disponible en V2','info')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>Mes commandes</button>
+        <div class="user-menu-sep"></div>
+        <button class="user-menu-item danger" onclick="Auth.deconnecter();location.reload()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Déconnexion</button>
+      </div>`;
+  } else {
+    zone.innerHTML = `<a href="pages/connexion.html" class="btn btn-or btn-sm">Connexion</a>`;
+  }
+}
+function toggleUserMenu() { document.getElementById('user-menu')?.classList.toggle('open'); }
+document.addEventListener('click', e => { if (!e.target.closest('.nav-user')) document.getElementById('user-menu')?.classList.remove('open'); });
+
+// Catégories
+function renderCats() {
+  document.getElementById('cat-grid').innerHTML = CATS.map((c,i) => `
+    <a href="#boutique" class="cat-card fu" style="animation-delay:${i*0.05}s;" onclick="filtrerProds(null,null,'${c.slug}')">
+      <div class="cat-icon-wrap">${c.ico}</div>
+      <div class="cat-name">${c.nom}</div>
+      <div class="cat-count">${c.nb} articles</div>
+    </a>`).join('');
+}
+
+// Produits
+let _prods = [], _filtreActif = 'tous', _catActive = null;
+function renderProds(prods) {
+  const el = document.getElementById('prod-grid');
+  const liste = prods || Produits.actifs();
+  if (!liste.length) {
+    el.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div><div style="font-size:14px;font-weight:700;">Aucun produit trouvé</div></div>`;
+    return;
+  }
+  el.innerHTML = liste.map((p,i) => {
+    const b = Fmt.badgeTag(p.badge); const px = p.prixPromo || p.prix;
+    const pct = p.prixPromo ? Math.round((1-p.prixPromo/p.prix)*100) : 0;
+    const fav = Favoris.estFavori(p.id);
+    return `<div class="prod-card fu" style="animation-delay:${i*0.06}s;" onclick="ouvrirProduit('${p.id}')">
+      <div class="prod-img">
+        <div class="prod-img-bg"></div>
+        <span class="prod-img-ico">${p.images[0]}</span>
+        <div class="prod-badges">
+          ${b?`<span class="tag ${b.c}">${b.l}</span>`:''}
+          ${pct>0?`<span class="tag tag-promo">-${pct}%</span>`:''}
+          ${p.stock===0?`<span class="tag" style="background:var(--rouge-d);color:white;">Rupture</span>`:''}
+        </div>
+        <button class="prod-wish${fav?' active':''}" onclick="event.stopPropagation();toggleFav('${p.id}',this)" data-id="${p.id}">
+          <svg viewBox="0 0 24 24" fill="${fav?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat-mini">${p.cat}</div>
+        <div class="prod-name">${p.nom}</div>
+        <div class="prod-rating">${Fmt.etoiles(p.note)} · ${p.ventes} ventes</div>
+        <div class="prod-footer">
+          <div>
+            <div class="prod-price">${Fmt.prix(px)}</div>
+            ${p.prixPromo?`<div class="prod-old-price">${Fmt.prix(p.prix)}</div>`:''}
+          </div>
+          <button class="prod-cart-btn" onclick="event.stopPropagation();Panier.ajouter('${p.id}','${p.nom}',${px},'${p.images[0]}')" ${p.stock===0?'disabled style="opacity:.4;"':''}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function filtrerProds(badge, btn, cat) {
+  document.querySelectorAll('.filter-chips .chip').forEach(c=>c.classList.remove('active'));
+  if (btn) btn.classList.add('active'); else if (!cat) document.querySelector('.filter-chips .chip')?.classList.add('active');
+  _filtreActif = badge || 'tous'; _catActive = cat || null;
+  let prods = Produits.actifs();
+  if (cat) prods = prods.filter(p => p.cat === cat);
+  if (badge && badge !== 'tous') prods = prods.filter(p => p.badge === badge);
+  renderProds(prods);
+  if (cat) window.scrollTo({top:document.getElementById('boutique').offsetTop-80,behavior:'smooth'});
+}
+function trierProds(val) {
+  let prods = [...Produits.actifs()];
+  if (_catActive) prods = prods.filter(p=>p.cat===_catActive);
+  if (_filtreActif !== 'tous') prods = prods.filter(p=>p.badge===_filtreActif);
+  if (val==='prix-asc')  prods.sort((a,b)=>(a.prixPromo||a.prix)-(b.prixPromo||b.prix));
+  if (val==='prix-desc') prods.sort((a,b)=>(b.prixPromo||b.prix)-(a.prixPromo||a.prix));
+  if (val==='note')      prods.sort((a,b)=>b.note-a.note);
+  if (val==='ventes')    prods.sort((a,b)=>b.ventes-a.ventes);
+  renderProds(prods);
+}
+
+// Favori toggle
+function toggleFav(id, btn) {
+  const isFav = Favoris.toggle(id);
+  btn.classList.toggle('active', isFav);
+  btn.querySelector('svg').setAttribute('fill', isFav ? 'currentColor' : 'none');
+}
+function afficherFavoris() {
+  const favs = Favoris.tous();
+  if (!favs.length) { Notif.show('Favoris vides','Ajoutez des produits à vos favoris.','info'); return; }
+  const prods = favs.map(id => Produits.parId(id)).filter(Boolean);
+  renderProds(prods);
+  window.scrollTo({top:document.getElementById('boutique').offsetTop-80,behavior:'smooth'});
+  Notif.show('Favoris','Affichage de vos produits favoris.','info');
+}
+
+// Détail produit
+function ouvrirProduit(id) {
+  const p = Produits.parId(id); if (!p) return;
+  const px = p.prixPromo || p.prix;
+  const pct = p.prixPromo ? Math.round((1-p.prixPromo/p.prix)*100) : 0;
+  document.getElementById('modal-product-content').innerHTML = `
+    <div class="modal-header">
+      <h2 class="modal-title">${p.nom}</h2>
+      <button class="modal-close" onclick="Modal.close('modal-product')">&#215;</button>
+    </div>
+    <div class="prod-detail-grid">
+      <div class="pd-img"><div class="prod-img-bg"></div><span class="pd-img-ico">${p.images[0]}</span>${p.badge?`<div class="prod-badges" style="position:absolute;top:12px;left:12px;"><span class="tag ${(Fmt.badgeTag(p.badge)||{c:''}).c}">${(Fmt.badgeTag(p.badge)||{l:p.badge}).l}</span></div>`:''}</div>
+      <div>
+        <div style="font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:var(--t5);margin-bottom:8px;">${p.cat}</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--t0);margin-bottom:10px;">${p.nom}</h3>
+        <div style="color:var(--or);margin-bottom:14px;">${Fmt.etoiles(p.note)} <span style="color:var(--t4);font-size:12px;">(${p.ventes} ventes)</span></div>
+        <div style="margin-bottom:18px;">
+          <span style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--or-d);">${Fmt.prix(px)}</span>
+          ${p.prixPromo?`<span style="font-size:14px;color:var(--t5);text-decoration:line-through;margin-left:10px;">${Fmt.prix(p.prix)}</span><span class="badge badge-rouge" style="margin-left:8px;">-${pct}%</span>`:''}
+        </div>
+        <p style="font-size:13.5px;color:var(--t2);line-height:1.7;margin-bottom:20px;">${p.desc}</p>
+        <div style="margin-bottom:20px;">
+          <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.08em;color:var(--t4);margin-bottom:9px;">Taille</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">${p.tailles.map(s=>`<button class="size-btn" onclick="document.querySelectorAll('.size-btn').forEach(b=>b.classList.remove('sel'));this.classList.add('sel')">${s}</button>`).join('')}</div>
+        </div>
+        <div style="margin-bottom:22px;">
+          <div style="font-size:13px;font-weight:700;color:${p.stock===0?'var(--rouge)':p.stock<=5?'var(--ambre)':'var(--vert-d)'};">
+            ${p.stock===0?'Rupture de stock':p.stock<=5?`Seulement ${p.stock} en stock`:`${p.stock} disponibles`}
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <button class="btn btn-or btn-full btn-lg" ${p.stock===0?'disabled style="opacity:.5;"':''} onclick="Panier.ajouter('${p.id}','${p.nom}',${px},'${p.images[0]}');Modal.close('modal-product')">Ajouter au panier — ${Fmt.prix(px)}</button>
+          <a href="https://wa.me/${(Config.get().whatsappSupport||'+243991276769').replace(/[\s+]/g,'')}?text=Bonjour,%20je%20veux%20commander%20${encodeURIComponent(p.nom)}" class="btn btn-wa btn-full" target="_blank">Commander par WhatsApp</a>
+        </div>
+      </div>
+    </div>`;
+  Modal.open('modal-product');
+}
+
+// Panier
+function renderCart() {
+  const items = Panier.items();
+  const el = document.getElementById('cart-content');
+  const foot = document.getElementById('cart-footer');
+  if (!items.length) {
+    el.innerHTML = `<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><div style="font-size:14px;font-weight:700;">Panier vide</div><div style="font-size:13px;margin-top:6px;">Ajoutez des produits depuis la boutique</div></div>`;
+    foot.style.display = 'none';
+  } else {
+    el.innerHTML = items.map(i=>`
+      <div class="panier-item">
+        <div class="pi-img">${i.emoji}</div>
+        <div class="pi-info"><div class="pi-name">${i.nom}</div><div class="pi-sub">Qté: ${i.qte} · ${Fmt.prix(i.prix*i.qte)}</div></div>
+        <button class="pi-rm" onclick="Panier.retirer('${i.id}');renderCart()">&#215;</button>
+      </div>`).join('');
+    document.getElementById('cart-total').textContent = Fmt.prix(Panier.total());
+    foot.style.display = 'flex';
+  }
+}
+document.getElementById('modal-cart').addEventListener('click', e => { if(e.target === document.getElementById('modal-cart')) return; });
+document.querySelector('[onclick="Modal.open(\'modal-cart\')"]')?.addEventListener('mouseenter', renderCart);
+
+function passerCommande() {
+  if (!Auth.estConnecte()) {
+    Modal.close('modal-cart');
+    Notif.show('Connexion requise','Connectez-vous pour finaliser votre commande.','warning');
+    setTimeout(()=>{ window.location.href='pages/connexion.html'; },1500);
+    return;
+  }
+  Notif.show('Commande','Redirection vers la finalisation…','info');
+}
+
+// Recherche
+function rechercherProds(q) {
+  const el = document.getElementById('search-results');
+  if (!q.trim()) { el.innerHTML=''; return; }
+  const res = Produits.actifs().filter(p=>p.nom.toLowerCase().includes(q.toLowerCase())||p.cat.toLowerCase().includes(q.toLowerCase()));
+  el.innerHTML = res.length
+    ? res.map(p=>`<div class="search-result-item" onclick="Modal.close('modal-search');ouvrirProduit('${p.id}')"><div class="sri-img">${p.images[0]}</div><div><div class="sri-name">${p.nom}</div><div class="sri-price">${Fmt.prix(p.prixPromo||p.prix)}</div></div></div>`).join('')
+    : '<div style="text-align:center;padding:20px;color:var(--t4);font-size:13px;">Aucun résultat trouvé</div>';
+}
+
+// Bannière promo (contrôlée)
+function renderBanniere() {
+  const cfg = Config.get(); if (!cfg.banniereActive) return;
+  document.getElementById('promo-section').innerHTML = `
+    <div id="promotions" style="padding:0 40px 60px;">
+      <div class="promo-banner fu">
+        <div style="position:relative;z-index:1;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.18em;text-transform:uppercase;color:var(--or);margin-bottom:12px;">Offre flash</div>
+          <div class="promo-title">${cfg.banniereTitre}</div>
+          <p class="promo-sub">${cfg.banniereSous}</p>
+          <a href="#boutique" class="btn btn-or btn-lg">Profiter des soldes</a>
+        </div>
+        <div style="position:relative;z-index:1;">
+          <p style="font-size:11px;font-weight:900;color:var(--t3);text-align:center;margin-bottom:14px;text-transform:uppercase;letter-spacing:0.1em;">L'offre se termine dans</p>
+          <div class="countdown" id="cdr">
+            <div class="cd-block"><div class="cd-nb cd-j">00</div><div class="cd-label">Jours</div></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-block"><div class="cd-nb cd-h">00</div><div class="cd-label">Heures</div></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-block"><div class="cd-nb cd-m">00</div><div class="cd-label">Min</div></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-block"><div class="cd-nb cd-s">00</div><div class="cd-label">Sec</div></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  startCountdown('cdr', cfg.banniereFinDate);
+}
+
+// Annonces pub
+function renderAnnonces() {
+  const annonces = Config.get().annonces.filter(a=>a.actif);
+  document.getElementById('pub-grid').innerHTML = annonces.map(a=>`
+    <div class="pub-card fu">
+      <div class="pub-card-img-wrap"><span style="font-size:70px;">${a.emoji}</span></div>
+      <div class="pub-card-body">
+        <div class="pub-badge">${a.badge}</div>
+        <div class="pub-card-title">${a.titre}</div>
+        <div class="pub-card-desc">${a.sous}</div>
+      </div>
+    </div>`).join('') || '<div style="color:rgba(255,255,255,0.4);text-align:center;grid-column:1/-1;padding:40px;">Aucune annonce active</div>';
+}
+
+// Témoignages
+function renderTestis() {
+  const temos = Config.get().temoignages.filter(t=>t.actif);
+  document.getElementById('testi-grid').innerHTML = temos.map((t,i)=>`
+    <div class="testi-card fu" style="animation-delay:${i*0.1}s;">
+      <div class="testi-stars">${'★'.repeat(t.note)}${'☆'.repeat(5-t.note)}</div>
+      <p class="testi-quote">"${t.texte}"</p>
+      <div class="testi-author">
+        <div class="avatar avatar-sm">${t.nom.split(' ').map(x=>x[0]).join('').substring(0,2)}</div>
+        <div><div class="testi-name">${t.nom}</div><div class="testi-city">${t.ville}</div></div>
+      </div>
+    </div>`).join('') || '<div style="text-align:center;color:var(--t4);grid-column:1/-1;">Aucun témoignage actif</div>';
+}
+
+function sInscrireNL() {
+  const v = document.getElementById('nl-input').value.trim();
+  if (!v) return;
+  Notif.show('Inscription confirmée !','Vous recevrez nos nouveautés sur WhatsApp.','success');
+  document.getElementById('nl-input').value='';
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  appliquerConfig();
+  renderNavUser();
+  renderCats();
+  renderProds();
+  renderBanniere();
+  renderAnnonces();
+  renderTestis();
+
+  // Compteurs hero
+  setTimeout(() => {
+    Utils.animCounter(document.getElementById('stat-produits'),   0, Produits.actifs().length, 1000);
+    Utils.animCounter(document.getElementById('stat-clients'),    0, Clients.tous().length,     1200);
+    Utils.animCounter(document.getElementById('stat-livraisons'), 0, 890, 1400);
+  }, 500);
+
+  // Rotation emoji hero
+  const emojis = ['👗','🥻','👘','🧥','👔','🩱'];
+  let ei=0;
+  setInterval(()=>{
+    const el=document.getElementById('hero-emoji');
+    if(el){el.style.opacity='0';setTimeout(()=>{el.textContent=emojis[ei=(ei+1)%emojis.length];el.style.opacity='1';},350);}
+  },2800);
+
+  // Mise à jour live si store change (synchronisation dashboard)
+  Store.subscribe(() => { appliquerConfig(); renderBanniere(); renderAnnonces(); renderTestis(); renderProds(); });
+});
+</script>
+</body>
+</html>
